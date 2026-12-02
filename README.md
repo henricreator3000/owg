@@ -8,9 +8,9 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🗺️ La carte
 
-- **Ville** : 16 bâtiments tous différents et détaillés (tours vitrées avec antennes et balcons, maisons à toits en pente avec cheminées, immeubles avec bandes colorées, boutiques à auvents) + rues, lampadaires, trafic
-- **Plage** : sable, parasols colorés, serviettes et ballons, le long de la baie
-- **2 gares « ultra-réalistes »** (verrières, horloges, bancs, panneaux) reliées par une **ligne de train** circulaire — train détaillé (nez incliné, phares, pantographe, bogies) **conduisible en gare** !
+- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, banque, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic
+- **Plage animée** : promenade en bois, palmiers, parasols, serviettes, ballons, **poste de secours**, terrain de volley, bouées flottantes, jetée rocheuse — et des **baigneuses en maillot de bain** qui bronzyent/se promènent
+- **2 grandes gares européennes** (Gare de l'Est / Gare de l'Ouest) : halls **explorables** avec **guichet de billetterie**, distributeurs de tickets, horloge monumentale, grandes arches vitrées, quais couverts allongés avec enseignes suspendues, panneaux des départs — reliées par une **vraie voie ferrée** (ballast, traverses, **2 rails en acier**). Le train détaillé (nez incliné, phares, pantographe, bogies) est **conduisible en gare** et ne traverse plus aucun mur !
 - **Aéroport international** : **grand terminal explorable** (fenêtres toute hauteur, **postes de douane**, 3 **portes d'embarquement A1-A3** avec passerelles, salle d'attente, panneau des départs), tour de contrôle, **grillages** tout autour, **3 avions** : le **Boeing 737** pilotable + 2 avions au repos ultra-détaillés (A320, E190)
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
 - **Ferme** : grange **explorable**, silo, champs cultivés
@@ -19,7 +19,7 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 - **Villa de luxe** perchée sur la montagne (terrasse + piscine) accessible par une rampe
 - **Île** avec phare et palmiers, reliée au continent par **2 ponts**
 - **30 étoiles** réparties sur toute la carte
-- **80 PNJ** répartis dans 11 zones + faune du zoo
+- **~110 PNJ** : hommes, femmes (robes, cheveux longs), baigneurs en maillot, snipers + faune du zoo
 
 ## 🌐 Multijoueur en ligne
 
