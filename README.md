@@ -11,11 +11,11 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 - **Ville** : 16 bâtiments tous différents et détaillés (tours vitrées avec antennes et balcons, maisons à toits en pente avec cheminées, immeubles avec bandes colorées, boutiques à auvents) + rues, lampadaires, trafic
 - **Plage** : sable, parasols colorés, serviettes et ballons, le long de la baie
 - **2 gares « ultra-réalistes »** (verrières, horloges, bancs, panneaux) reliées par une **ligne de train** circulaire — train détaillé (nez incliné, phares, pantographe, bogies) **conduisible en gare** !
-- **Aéroport** : terminal **explorable**, tour de contrôle, **Boeing 737** détaillé ( réacteurs, winglets, livery bleu ) pilotable en vol libre
+- **Aéroport international** : **grand terminal explorable** (fenêtres toute hauteur, **postes de douane**, 3 **portes d'embarquement A1-A3** avec passerelles, salle d'attente, panneau des départs), tour de contrôle, **grillages** tout autour, **3 avions** : le **Boeing 737** pilotable + 2 avions au repos ultra-détaillés (A320, E190)
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
 - **Ferme** : grange **explorable**, silo, champs cultivés
 - **Usine** **explorable** avec cheminées fumantes
-- **Montagne** à 2 sommets enneigés avec **tunnel** éclairé qui la traverse
+- **Montagne** claire à 2 sommets enneigés (détails rocheux, plaques de neige) avec **tunnel** éclairé qui la traverse et le **Refuge du Sommet** : immense bâtiment au bout de la route avec **cafétéria** (comptoir, pâtisseries, tables, carte) et baies vitrées
 - **Villa de luxe** perchée sur la montagne (terrasse + piscine) accessible par une rampe
 - **Île** avec phare et palmiers, reliée au continent par **2 ponts**
 - **30 étoiles** réparties sur toute la carte
@@ -38,6 +38,7 @@ Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **néce
 | Bouger | `W A S D` (ou ZQSD) | `Flèches` |
 | Sauter / Jetpack | `Espace` | `Maj droite` |
 | Interagir / Conduire / Sortir | `E` | `Entrée` |
+| Frapper (⚠️ la police surveille) | `F` | `/` |
 | Boutique (près des casiers) | `B` | `+` pavé num. |
 | Acheter | `1`–`6` | `1`–`6` |
 
@@ -47,6 +48,8 @@ Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **néce
 - **Train** : approche-toi d'une rame arrêtée en gare et `E` — haut/bas pour accélérer/freiner le long de la ligne
 - **Boeing 737** : à l'aéroport, `E` près de l'avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
 
+- **🚨 Police & prison** : frappe (`F`/`/`) ou renverse des habitants = niveau de recherche ★ ; à 3 étoiles, **deux voitures de police te poursuivent** — si elles t'attrapent (à pied ou arrêté) : écran **« ARRÊTÉ »**, partie terminée ! Reste tranquille 25 s et les étoiles s'effacent.
+- **Snipers** postés près du tunnel, de la tour de contrôle et de l'aéroport (décors vivants).
 - **Écran partagé** automatique dès que le joueur 2 arrive.
 - **Barre de vie** : dégâts par les voitures, le train et la noyade ; régénération après 8 s sans dégât.
 - **Boutique-casier** (dans le bâtiment de la ville) : Médikit, Sprint+, Saut+, **Jetpack**, Bouclier, Étoiles x2.
