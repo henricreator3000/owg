@@ -9,8 +9,8 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 ## 🗺️ La carte
 
 - **Ville** : 16 bâtiments tous différents (tours vitrées, maisons, immeubles) + rues, lampadaires, trafic
-- **2 gares « ultra-réalistes »** (verrières, horloges, bancs, panneaux) reliées par une **ligne de train** circulaire — montez sur le toit et promenez-vous !
-- **Aéroport** : terminal **explorable**, tour de contrôle, avion qui décolle, tourne et atterrit en boucle
+- **2 gares « ultra-réalistes »** (verrières, horloges, bancs, panneaux) reliées par une **ligne de train** circulaire — train détaillé (nez incliné, phares, pantographe, bogies) **conduisible en gare** !
+- **Aéroport** : terminal **explorable**, tour de contrôle, **Boeing 737** détaillé ( réacteurs, winglets, livery bleu ) pilotable en vol libre
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
 - **Ferme** : grange **explorable**, silo, champs cultivés
 - **Usine** **explorable** avec cheminées fumantes
@@ -28,6 +28,12 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 | Interagir / Conduire / Sortir | `E` | `Entrée` |
 | Boutique (près des casiers) | `B` | `+` pavé num. |
 | Acheter | `1`–`6` | `1`–`6` |
+
+## 🚗🚆✈️ Véhicules pilotables
+
+- **Voitures** : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
+- **Train** : approche-toi d'une rame arrêtée en gare et `E` — haut/bas pour accélérer/freiner le long de la ligne
+- **Boeing 737** : à l'aéroport, `E` près de l'avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
 
 - **Écran partagé** automatique dès que le joueur 2 arrive.
 - **Barre de vie** : dégâts par les voitures, le train et la noyade ; régénération après 8 s sans dégât.

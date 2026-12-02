@@ -38,8 +38,8 @@
 <canvas id="game"></canvas>
 <div id="topbar" class="panel">⭐ Étoiles : <b id="starCount">0</b> / 30 &nbsp;·&nbsp; 🕹 2<sup>e</sup> joueur : touche <b>P</b></div>
 <div id="fps" class="panel">FPS : --</div>
-<div id="p1panel" class="panel"><b style="color:#6ab7ff">Joueur 1</b><div class="hpbar"><div class="hpfill" id="hp1"></div></div>🪙 <span id="coins1">40</span> &nbsp; 👟 <span id="spd1">1</span> &nbsp; 🦘 <span id="jmp1">1</span><div class="fuelbar" id="fuelwrap1"><div class="fuelfill" id="fuel1"></div></div></div>
-<div id="p2panel" class="panel"><b style="color:#ff8a8a">Joueur 2</b><div class="hpbar"><div class="hpfill" id="hp2"></div></div>🪙 <span id="coins2">40</span> &nbsp; 👟 <span id="spd2">1</span> &nbsp; 🦘 <span id="jmp2">1</span><div class="fuelbar" id="fuelwrap2"><div class="fuelfill" id="fuel2"></div></div></div>
+<div id="p1panel" class="panel"><b style="color:#6ab7ff">Joueur 1</b><div class="hpbar"><div class="hpfill" id="hp1"></div></div>🪙 <span id="coins1">40</span> &nbsp; 👟 <span id="spd1">1</span> &nbsp; 🦘 <span id="jmp1">1</span><div class="fuelbar" id="fuelwrap1"><div class="fuelfill" id="fuel1"></div></div><div class="hpbar" id="carwrap1" style="display:none;height:8px"><div class="hpfill" id="carhp1" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
+<div id="p2panel" class="panel"><b style="color:#ff8a8a">Joueur 2</b><div class="hpbar"><div class="hpfill" id="hp2"></div></div>🪙 <span id="coins2">40</span> &nbsp; 👟 <span id="spd2">1</span> &nbsp; 🦘 <span id="jmp2">1</span><div class="fuelbar" id="fuelwrap2"><div class="fuelfill" id="fuel2"></div></div><div class="hpbar" id="carwrap2" style="display:none;height:8px"><div class="hpfill" id="carhp2" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
 <div id="hint" class="panel"></div>
 <div id="dmgflash"></div>
 <div id="shop"><h2>🔐 Casier &amp; Boutique</h2><div class="sub" id="shopSub"></div><div id="shopItems"></div><div class="sub" style="margin-top:10px">Touches 1-6 pour acheter · <b>E</b>/<b>Entrée</b> pour fermer</div></div>
@@ -48,6 +48,7 @@
 Collecte les <b>30 étoiles</b> pour gagner, achète des améliorations aux <b>casiers</b>, conduis les voitures, monte dans le train !</p>
 <p><b>Joueur 1 :</b> ZQSD/WASD bouger · Espace sauter · E interagir/conduire · B boutique<br>
 <b>Joueur 2 (touche P) :</b> Flèches bouger · Maj droite sauter · Entrée interagir<br>
+<b>Véhicules :</b> voitures partout · <b>train</b> aux gares (à l’arrêt) · <b>Boeing 737</b> à l’aéroport — pilote-les avec <b>E</b> ! Trop de crashs = la voiture <b>explose</b> 💥<br>
 <b>Objets :</b> 1 Médikit · 2 Sprint+ · 3 Saut+ · 4 Jetpack · 5 Bouclier · 6 Étoiles x2</p>
 <button id="playBtn">▶ JOUER</button></div>
 <div id="victory"><h1>🏆 VICTOIRE !</h1><p id="victoryMsg"></p><button onclick="location.reload()">🔄 Rejouer</button></div>
