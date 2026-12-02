@@ -29,6 +29,11 @@
   #overlay h1{font-size:34px;margin:0 0 6px}
   #overlay p{max-width:640px;line-height:1.5;color:#cdd6f4;font-size:14px}
   #overlay button{margin-top:18px;font-size:18px;padding:12px 34px;border:none;border-radius:10px;background:#ffd34d;color:#222;font-weight:bold;cursor:pointer}
+  #netrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  #netrow button{margin-top:0;font-size:15px;padding:10px 22px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;color:#fff;background:#2fa85f}
+  #joinBtn{background:#2a6fd8 !important}
+  #joinCode{width:110px;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid #567;text-align:center;text-transform:uppercase;letter-spacing:3px;background:#0d1430;color:#fff}
+  #netStatus{margin-top:10px;font-size:14px;color:#9fe8b0;min-height:20px}
   #victory{position:fixed;inset:0;background:rgba(5,10,25,.85);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;text-align:center}
   #victory h1{font-size:44px;color:#ffd34d}
   #dmgflash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,0,0,.45));opacity:0;transition:opacity .25s;z-index:15}
@@ -51,6 +56,12 @@ Collecte les <b>30 étoiles</b> pour gagner, achète des améliorations aux <b>c
 <b>Souris :</b> clique sur l’écran pour verrouiller le pointeur et regarder autour de toi (Échap pour libérer)<br>
 <b>Véhicules :</b> voitures partout · <b>train</b> aux gares (à l’arrêt) · <b>Boeing 737</b> à l’aéroport — pilote-les avec <b>E</b> ! Trop de crashs = la voiture <b>explose</b> 💥<br>
 <b>Objets :</b> 1 Médikit · 2 Sprint+ · 3 Saut+ · 4 Jetpack · 5 Bouclier · 6 Étoiles x2</p>
+<div id="netrow">
+<button id="hostBtn">🌐 Créer une partie en ligne</button>
+<input id="joinCode" placeholder="CODE" maxlength="4">
+<button id="joinBtn">🔗 Rejoindre</button>
+</div>
+<div id="netStatus"></div>
 <button id="playBtn">▶ JOUER</button></div>
 <div id="victory"><h1>🏆 VICTOIRE !</h1><p id="victoryMsg"></p><button onclick="location.reload()">🔄 Rejouer</button></div>
 <!--GAME_BUNDLE-->

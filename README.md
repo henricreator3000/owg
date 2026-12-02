@@ -8,7 +8,8 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🗺️ La carte
 
-- **Ville** : 16 bâtiments tous différents (tours vitrées, maisons, immeubles) + rues, lampadaires, trafic
+- **Ville** : 16 bâtiments tous différents et détaillés (tours vitrées avec antennes et balcons, maisons à toits en pente avec cheminées, immeubles avec bandes colorées, boutiques à auvents) + rues, lampadaires, trafic
+- **Plage** : sable, parasols colorés, serviettes et ballons, le long de la baie
 - **2 gares « ultra-réalistes »** (verrières, horloges, bancs, panneaux) reliées par une **ligne de train** circulaire — train détaillé (nez incliné, phares, pantographe, bogies) **conduisible en gare** !
 - **Aéroport** : terminal **explorable**, tour de contrôle, **Boeing 737** détaillé ( réacteurs, winglets, livery bleu ) pilotable en vol libre
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
@@ -18,6 +19,17 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 - **Villa de luxe** perchée sur la montagne (terrasse + piscine) accessible par une rampe
 - **Île** avec phare et palmiers, reliée au continent par **2 ponts**
 - **30 étoiles** réparties sur toute la carte
+- **80 PNJ** répartis dans 11 zones + faune du zoo
+
+## 🌐 Multijoueur en ligne
+
+Depuis le menu, deux joueurs sur **deux ordinateurs différents** peuvent jouer ensemble :
+
+1. Le premier clique **🌐 Créer une partie en ligne** → un **code à 4 lettres** s'affiche.
+2. Le second tape ce code et clique **🔗 Rejoindre**.
+3. Vous voyez chacun l'avatar vert de l'autre et **partagez la collection des 30 étoiles** — la victoire se déclenche quand les 30 étoiles sont trouvées à deux !
+
+Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **nécessite internet** ; tout le reste du jeu reste 100 % hors-ligne.
 
 ## 🕹️ Commandes
 
@@ -31,7 +43,7 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🚗🚆✈️ Véhicules pilotables
 
-- **Voitures** : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
+- **Voitures** détaillées (phares, antibrouillards, plaques, pot d'échappement, antenne, rétroviseurs) dont une **taxi jaune** et une **voiture de police** gyrophares bleu/rouge : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
 - **Train** : approche-toi d'une rame arrêtée en gare et `E` — haut/bas pour accélérer/freiner le long de la ligne
 - **Boeing 737** : à l'aéroport, `E` près de l'avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
 
