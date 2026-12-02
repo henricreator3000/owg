@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open World 3D — Aventure à 60 FPS</title>
+<style>
+  html,body{margin:0;padding:0;overflow:hidden;background:#0b1020;font-family:'Segoe UI',system-ui,sans-serif;height:100%}
+  #game{display:block;width:100%;height:100%}
+  .panel{position:fixed;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+  #topbar{top:10px;left:50%;transform:translateX(-50%);text-align:center;font-size:15px;background:rgba(10,15,35,.55);padding:6px 18px;border-radius:12px;backdrop-filter:blur(4px)}
+  #fps{top:10px;left:10px;font-size:13px;background:rgba(10,15,35,.55);padding:4px 10px;border-radius:8px}
+  #hint{bottom:14px;left:50%;transform:translateX(-50%);font-size:16px;background:rgba(10,15,35,.6);padding:6px 16px;border-radius:10px;visibility:hidden}
+  .ppanel{top:10px;width:230px;background:rgba(10,15,35,.55);padding:8px 12px;border-radius:12px;font-size:13px;backdrop-filter:blur(4px)}
+  #p1panel{left:10px;top:44px}
+  #p2panel{right:10px;top:44px;display:none}
+  .hpbar{height:12px;background:#3a1010;border-radius:6px;overflow:hidden;margin:4px 0}
+  .hpfill{height:100%;background:linear-gradient(90deg,#e33,#fa3);width:100%;transition:width .15s}
+  .fuelbar{height:7px;background:#123;border-radius:4px;overflow:hidden;margin:2px 0;display:none}
+  .fuelfill{height:100%;background:#4af;width:100%}
+  #shop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(12,18,40,.95);color:#fff;border:2px solid #567;border-radius:14px;padding:18px 26px;display:none;min-width:340px;z-index:20}
+  #shop h2{margin:0 0 4px;font-size:20px}
+  #shop .sub{font-size:12px;color:#9ab;margin-bottom:10px}
+  .item{display:flex;justify-content:space-between;gap:20px;padding:6px 10px;border-radius:8px;font-size:14px}
+  .item:nth-child(odd){background:rgba(255,255,255,.06)}
+  .item .key{color:#ffd34d;font-weight:bold;margin-right:8px}
+  .item .price{color:#7fe08a;font-weight:bold}
+  #overlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,#16204a,#05070f);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;text-align:center}
+  #overlay h1{font-size:34px;margin:0 0 6px}
+  #overlay p{max-width:640px;line-height:1.5;color:#cdd6f4;font-size:14px}
+  #overlay button{margin-top:18px;font-size:18px;padding:12px 34px;border:none;border-radius:10px;background:#ffd34d;color:#222;font-weight:bold;cursor:pointer}
+  #victory{position:fixed;inset:0;background:rgba(5,10,25,.85);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:40;text-align:center}
+  #victory h1{font-size:44px;color:#ffd34d}
+  #dmgflash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,0,0,.45));opacity:0;transition:opacity .25s;z-index:15}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="topbar" class="panel">⭐ Étoiles : <b id="starCount">0</b> / 30 &nbsp;·&nbsp; 🕹 2<sup>e</sup> joueur : touche <b>P</b></div>
+<div id="fps" class="panel">FPS : --</div>
+<div id="p1panel" class="panel"><b style="color:#6ab7ff">Joueur 1</b><div class="hpbar"><div class="hpfill" id="hp1"></div></div>🪙 <span id="coins1">40</span> &nbsp; 👟 <span id="spd1">1</span> &nbsp; 🦘 <span id="jmp1">1</span><div class="fuelbar" id="fuelwrap1"><div class="fuelfill" id="fuel1"></div></div></div>
+<div id="p2panel" class="panel"><b style="color:#ff8a8a">Joueur 2</b><div class="hpbar"><div class="hpfill" id="hp2"></div></div>🪙 <span id="coins2">40</span> &nbsp; 👟 <span id="spd2">1</span> &nbsp; 🦘 <span id="jmp2">1</span><div class="fuelbar" id="fuelwrap2"><div class="fuelfill" id="fuel2"></div></div></div>
+<div id="hint" class="panel"></div>
+<div id="dmgflash"></div>
+<div id="shop"><h2>🔐 Casier &amp; Boutique</h2><div class="sub" id="shopSub"></div><div id="shopItems"></div><div class="sub" style="margin-top:10px">Touches 1-6 pour acheter · <b>E</b>/<b>Entrée</b> pour fermer</div></div>
+<div id="overlay"><h1>🌍 Open World 3D — Aventure</h1>
+<p>Explore une immense carte : <b>ville</b>, <b>2 gares</b> et son train, <b>aéroport</b> avec avion, <b>zoo</b>, <b>ferme</b>, <b>usine</b>, <b>montagne</b> avec <b>villa</b> et <b>tunnel</b>, <b>île</b> reliée par <b>2 ponts</b>.<br>
+Collecte les <b>30 étoiles</b> pour gagner, achète des améliorations aux <b>casiers</b>, conduis les voitures, monte dans le train !</p>
+<p><b>Joueur 1 :</b> ZQSD/WASD bouger · Espace sauter · E interagir/conduire · B boutique<br>
+<b>Joueur 2 (touche P) :</b> Flèches bouger · Maj droite sauter · Entrée interagir<br>
+<b>Objets :</b> 1 Médikit · 2 Sprint+ · 3 Saut+ · 4 Jetpack · 5 Bouclier · 6 Étoiles x2</p>
+<button id="playBtn">▶ JOUER</button></div>
+<div id="victory"><h1>🏆 VICTOIRE !</h1><p id="victoryMsg"></p><button onclick="location.reload()">🔄 Rejouer</button></div>
+<!--GAME_BUNDLE-->
+</body>
+</html>

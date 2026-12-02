@@ -4,16 +4,7 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🎮 Jouer
 
-Aucune installation : servez le dossier et ouvrez la page.
-
-```bash
-# Option 1 : Python
-python3 -m http.server 8000
-# puis ouvrir http://localhost:8000
-
-# Option 2 : Node
-npx serve .
-```
+**Aucune installation, aucun serveur requis** : `index.html` est un fichier unique et autonome (Three.js intégré). Double-cliquez dessus, ou jouez en ligne via GitHub Pages.
 
 ## 🗺️ La carte
 
@@ -43,10 +34,15 @@ npx serve .
 - **Boutique-casier** (dans le bâtiment de la ville) : Médikit, Sprint+, Saut+, **Jetpack**, Bouclier, Étoiles x2.
 - **Objectif** : collecter les 30 étoiles → victoire !
 
+## 🛠️ Développement
+
+- `game.js` : code source du jeu (module ES, importe `three`)
+- `vendor/three.module.js` : bibliothèque Three.js r160
+- `python3 build.py` : régénère `index.html` (fichier unique autonome) à partir de `game.js` + `vendor/`
+- `index.template.html` : gabarit HTML (HUD, menus)
+
 ## 📦 Publication (GitHub Pages)
 
 1. Poussez ce dossier sur un dépôt GitHub.
 2. `Settings → Pages → Source: Deploy from a branch → main / (root)`.
 3. Le jeu est en ligne sur `https://<compte>.github.io/<depot>/`.
-
-> Three.js est chargé depuis un CDN (unpkg) : une connexion internet est nécessaire pour jouer.
