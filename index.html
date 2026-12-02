@@ -48,6 +48,7 @@
 Collecte les <b>30 étoiles</b> pour gagner, achète des améliorations aux <b>casiers</b>, conduis les voitures, monte dans le train !</p>
 <p><b>Joueur 1 :</b> ZQSD/WASD bouger · Espace sauter · E interagir/conduire · B boutique<br>
 <b>Joueur 2 (touche P) :</b> Flèches bouger · Maj droite sauter · Entrée interagir<br>
+<b>Souris :</b> clique sur l’écran pour verrouiller le pointeur et regarder autour de toi (Échap pour libérer)<br>
 <b>Véhicules :</b> voitures partout · <b>train</b> aux gares (à l’arrêt) · <b>Boeing 737</b> à l’aéroport — pilote-les avec <b>E</b> ! Trop de crashs = la voiture <b>explose</b> 💥<br>
 <b>Objets :</b> 1 Médikit · 2 Sprint+ · 3 Saut+ · 4 Jetpack · 5 Bouclier · 6 Étoiles x2</p>
 <button id="playBtn">▶ JOUER</button></div>
@@ -53634,21 +53635,29 @@ function windowTexture(wall, lit) {
   return t;
 }
 function grassTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
   const g = c.getContext('2d');
-  g.fillStyle = '#6a9a4e'; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 50; i++) {
-    g.fillStyle = ['rgba(140,125,70,0.10)', 'rgba(90,140,70,0.15)', 'rgba(110,160,85,0.12)'][i % 3];
+  g.fillStyle = '#67984c'; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 160; i++) {
+    g.fillStyle = ['rgba(110,150,75,0.10)', 'rgba(80,120,60,0.13)', 'rgba(130,170,90,0.10)', 'rgba(95,135,65,0.12)'][i % 4];
     g.beginPath();
-    g.ellipse(Math.random() * 512, Math.random() * 512, 20 + Math.random() * 55, 14 + Math.random() * 40, Math.random() * 3, 0, 7);
+    g.ellipse(Math.random() * 1024, Math.random() * 1024, 30 + Math.random() * 90, 20 + Math.random() * 70, Math.random() * 3, 0, 7);
     g.fill();
   }
-  for (let i = 0; i < 2600; i++) {
-    g.strokeStyle = ['#4e7d3c', '#57893f', '#6aa64c', '#7ab457', '#5d9146'][(Math.random() * 5) | 0];
-    g.globalAlpha = 0.35 + Math.random() * 0.4;
+  for (let i = 0; i < 7000; i++) {
+    g.strokeStyle = ['#4e7d3c', '#57893f', '#6aa64c', '#7ab457', '#5d9146', '#6f9e42'][(Math.random() * 6) | 0];
+    g.globalAlpha = 0.3 + Math.random() * 0.45;
     g.lineWidth = 1 + Math.random();
-    const bx = Math.random() * 512, by = Math.random() * 512;
-    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (Math.random() - 0.5) * 6, by - 3 - Math.random() * 6); g.stroke();
+    const bx = Math.random() * 1024, by = Math.random() * 1024;
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (Math.random() - 0.5) * 7, by - 4 - Math.random() * 7); g.stroke();
+  }
+  for (let i = 0; i < 500; i++) {
+    g.fillStyle = 'rgba(190,205,120,0.35)';
+    g.beginPath(); g.arc(Math.random() * 1024, Math.random() * 1024, 1.5 + Math.random() * 2, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 220; i++) {
+    g.fillStyle = ['rgba(255,255,255,0.8)', 'rgba(255,220,90,0.85)', 'rgba(230,140,170,0.8)'][(Math.random() * 3) | 0];
+    g.beginPath(); g.arc(Math.random() * 1024, Math.random() * 1024, 1 + Math.random() * 1.5, 0, 7); g.fill();
   }
   g.globalAlpha = 1;
   const t = new THREE.CanvasTexture(c);
@@ -53657,7 +53666,7 @@ function grassTexture() {
   return t;
 }
 const grassTex = grassTexture();
-grassTex.repeat.set(48, 48);
+grassTex.repeat.set(44, 44);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
@@ -53700,6 +53709,20 @@ road(-450, 300, 16, 220, Math.PI / 2);
 road(450, 130, 16, 250, Math.PI / 2);
 road(450, 5, 130, 16);
 for (const bx of [-70, 70]) { road(bx, 400, 16, 560, Math.PI / 2); markLine(bx, 400, 500, false); }
+for (const sx of [-12.5, 12.5]) for (let i = -3; i <= 3; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 1.2), mat('#e6e4d8'));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(sx, 0.075, i * 2.2);
+  m.receiveShadow = true;
+  scene.add(m);
+}
+for (const sz of [-12.5, 12.5]) for (let i = -3; i <= 3; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 4), mat('#e6e4d8'));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(i * 2.2, 0.075, sz);
+  m.receiveShadow = true;
+  scene.add(m);
+}
 
 const water = new THREE.Mesh(new THREE.PlaneGeometry(3000, 640), new THREE.MeshStandardMaterial({ color: 0x1d6fa8, transparent: true, opacity: 0.82, roughness: 0.25, metalness: 0.35 }));
 water.rotation.x = -Math.PI / 2;
@@ -54209,6 +54232,71 @@ treePos.forEach(([tx, tz], i) => {
 });
 scene.add(trunks); scene.add(leaves);
 
+function clearGround(x, z) {
+  if (Math.abs(x) < 340 && Math.abs(z) < 340) return false;
+  if (z > 690) return false;
+  if (x > 340 && x < 960 && z > -660 && z < -340) return false;
+  if (x > 320 && x < 580 && z > 150 && z < 350) return false;
+  if (x > -470 && x < -290 && z > 340 && z < 500) return false;
+  if (x > -860 && x < -440 && z > -750 && z < -230) return false;
+  if (Math.abs(x - 430) < 30 && Math.abs(z) < 90) return false;
+  if (Math.abs(x + 430) < 30 && Math.abs(z) < 90) return false;
+  return true;
+}
+const meadowColors = ['#5f8f42', '#6fa24c', '#55853c', '#77ab55', '#63994a'];
+let meadowCount = 0, meadowTries = 0;
+while (meadowCount < 46 && meadowTries < 400) {
+  meadowTries++;
+  const mx = (Math.random() - 0.5) * 2500, mz = (Math.random() - 0.5) * 1300;
+  if (!clearGround(mx, mz)) continue;
+  const patch = new THREE.Mesh(new THREE.CircleGeometry(25 + Math.random() * 65, 20), mat(meadowColors[meadowCount % 5], { roughness: 1 }));
+  patch.rotation.x = -Math.PI / 2;
+  patch.position.set(mx, 0.03, mz);
+  patch.receiveShadow = true;
+  scene.add(patch);
+  meadowCount++;
+}
+const bushGeo = new THREE.SphereGeometry(1, 7, 6);
+const bushMat = mat('#3e6a30', { flatShading: true });
+const bushPts = [];
+let bushTries = 0;
+while (bushPts.length < 150 && bushTries < 3000) {
+  bushTries++;
+  const bx = (Math.random() - 0.5) * 2600, bz = (Math.random() - 0.5) * 2600;
+  if (clearGround(bx, bz)) bushPts.push([bx, bz]);
+}
+const bushes = new THREE.InstancedMesh(bushGeo, bushMat, bushPts.length);
+bushPts.forEach(([bx, bz], i) => {
+  const s = 0.7 + Math.random() * 1.3;
+  dummy.position.set(bx, s * 0.45, bz);
+  dummy.scale.set(s, s * 0.6, s);
+  dummy.rotation.set(0, Math.random() * 3, 0);
+  dummy.updateMatrix();
+  bushes.setMatrixAt(i, dummy.matrix);
+});
+bushes.castShadow = true;
+scene.add(bushes);
+const rockGeoS = new THREE.DodecahedronGeometry(1, 0);
+const rockMatS = mat('#8a877e', { flatShading: true });
+const rockPts = [];
+let rockTries = 0;
+while (rockPts.length < 90 && rockTries < 2000) {
+  rockTries++;
+  const rx = (Math.random() - 0.5) * 2600, rz = (Math.random() - 0.5) * 2600;
+  if (clearGround(rx, rz)) rockPts.push([rx, rz]);
+}
+const rocksS = new THREE.InstancedMesh(rockGeoS, rockMatS, rockPts.length);
+rockPts.forEach(([rx, rz], i) => {
+  const s = 0.4 + Math.random() * 0.9;
+  dummy.position.set(rx, s * 0.4, rz);
+  dummy.scale.set(s, s * 0.7, s);
+  dummy.rotation.set(Math.random(), Math.random() * 3, Math.random());
+  dummy.updateMatrix();
+  rocksS.setMatrixAt(i, dummy.matrix);
+});
+rocksS.castShadow = true;
+scene.add(rocksS);
+
 const clouds = [];
 for (let i = 0; i < 14; i++) {
   const g = new THREE.Group();
@@ -54448,19 +54536,32 @@ function resolveCollisions(px, pz, r) {
     const dx = px - cx, dz = pz - cz;
     const d2 = dx * dx + dz * dz;
     if (d2 < r * r) {
-      const d = Math.sqrt(d2) || 0.001;
-      const push = (r - d) / d;
-      px += dx * push;
-      pz += dz * push;
+      if (d2 < 1e-7) {
+        const dl = px - c.x1, dr = c.x2 - px, dt = pz - c.z1, db = c.z2 - pz;
+        const m = Math.min(dl, dr, dt, db);
+        if (m === dl) px = c.x1 - r;
+        else if (m === dr) px = c.x2 + r;
+        else if (m === dt) pz = c.z1 - r;
+        else pz = c.z2 + r;
+      } else {
+        const d = Math.sqrt(d2);
+        const push = (r - d) / d;
+        px += dx * push;
+        pz += dz * push;
+      }
     }
   }
   for (const c of cylCols) {
     const dx = px - c.x, dz = pz - c.z;
     const d = Math.hypot(dx, dz);
     if (d < c.r + r) {
-      const push = (c.r + r - d) / (d || 0.001);
-      px += dx * push;
-      pz += dz * push;
+      if (d < 1e-5) {
+        px = c.x + c.r + r;
+      } else {
+        const push = (c.r + r - d) / d;
+        px += dx * push;
+        pz += dz * push;
+      }
     }
   }
   return [px, pz];
@@ -54470,6 +54571,17 @@ const KEYMAPS = {
   1: { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', act: 'KeyE', shop: 'KeyB' },
   2: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', jump: 'ShiftRight', act: 'Enter', shop: 'NumpadAdd' },
 };
+let mouseLocked = false, camYaw1 = 0, camPitch1 = 0.22, mouseDragging = false;
+canvas.addEventListener('click', () => { if (!mouseLocked && canvas.requestPointerLock) canvas.requestPointerLock(); });
+document.addEventListener('pointerlockchange', () => { mouseLocked = document.pointerLockElement === canvas; });
+canvas.addEventListener('mousedown', () => mouseDragging = true);
+window.addEventListener('mouseup', () => mouseDragging = false);
+document.addEventListener('mousemove', e => {
+  if (mouseLocked || mouseDragging) {
+    camYaw1 += e.movementX * 0.0026;
+    camPitch1 = Math.max(-0.05, Math.min(1.2, camPitch1 + e.movementY * 0.0022));
+  }
+});
 const keys = {};
 window.addEventListener('keydown', e => {
   keys[e.code] = true;
@@ -54777,13 +54889,19 @@ function updatePlayer(p, dt) {
     return;
   }
   if (len > 0) {
-    mx /= len; mz /= len;
+    const camYaw = p.id === 1 ? camYaw1 : (cam2.userData.yaw || 0);
+    const fwdX = Math.sin(camYaw), fwdZ = Math.cos(camYaw);
+    const rgtX = fwdZ, rgtZ = -fwdX;
+    let dirX = mx * rgtX - mz * fwdX;
+    let dirZ = mx * rgtZ - mz * fwdZ;
+    const dLen = Math.hypot(dirX, dirZ) || 1;
+    dirX /= dLen; dirZ /= dLen;
     const spd = 9 * p.speedMul * (p.y < 0 ? 0.45 : 1);
-    let nx = p.x + mx * spd * dt;
-    let nz = p.z + mz * spd * dt;
+    let nx = p.x + dirX * spd * dt;
+    let nz = p.z + dirZ * spd * dt;
     nx = Math.max(-1350, Math.min(1350, nx));
     nz = Math.max(-1350, Math.min(1350, nz));
-    const targetYaw = Math.atan2(mx, mz);
+    const targetYaw = Math.atan2(dirX, dirZ);
     let dy = targetYaw - p.yaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
@@ -54978,16 +55096,23 @@ function updateNpcCar(c, dt) {
 }
 
 function updateCamera(cam, p, dt) {
-  const targetYaw = p.car ? p.car.heading : p.yaw;
-  if (cam.userData.yaw === undefined) cam.userData.yaw = targetYaw;
-  let dy = targetYaw - cam.userData.yaw;
-  while (dy > Math.PI) dy -= Math.PI * 2;
-  while (dy < -Math.PI) dy += Math.PI * 2;
-  cam.userData.yaw += dy * Math.min(1, 4 * dt);
+  if (p.id === 1) {
+    cam.userData.yaw = camYaw1;
+  } else {
+    const targetYaw = p.car ? p.car.heading : p.yaw;
+    if (cam.userData.yaw === undefined) cam.userData.yaw = targetYaw;
+    let dy = targetYaw - cam.userData.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    cam.userData.yaw += dy * Math.min(1, 4 * dt);
+  }
+  const yaw = cam.userData.yaw;
   const dist = p.car ? 13 : 9, h = p.car ? 6.5 : 4.6;
-  const cx = p.x + Math.sin(cam.userData.yaw) * dist;
-  const cz = p.z + Math.cos(cam.userData.yaw) * dist;
-  cam.position.lerp(new THREE.Vector3(cx, p.y + h, cz), Math.min(1, 8 * dt));
+  const cx = p.x - Math.sin(yaw) * dist;
+  const cz = p.z - Math.cos(yaw) * dist;
+  const pitch = p.id === 1 ? camPitch1 : 0.28;
+  const cy = p.y + h + pitch * dist * 0.7;
+  cam.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, 10 * dt));
   cam.lookAt(p.x, p.y + 2, p.z);
 }
 
