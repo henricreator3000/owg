@@ -9,6 +9,7 @@
   #game{display:block;width:100%;height:100%}
   .panel{position:fixed;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
   #topbar{top:10px;left:50%;transform:translateX(-50%);text-align:center;font-size:15px;background:rgba(10,15,35,.55);padding:6px 18px;border-radius:12px;backdrop-filter:blur(4px)}
+  #missionHud{top:52px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;color:#ffd34d;background:rgba(10,15,35,.55);padding:5px 16px;border-radius:12px;backdrop-filter:blur(4px)}
   #fps{top:10px;left:10px;font-size:13px;background:rgba(10,15,35,.55);padding:4px 10px;border-radius:8px}
   #hint{bottom:14px;left:50%;transform:translateX(-50%);font-size:16px;background:rgba(10,15,35,.6);padding:6px 16px;border-radius:10px;visibility:hidden}
   .ppanel{top:10px;width:230px;background:rgba(10,15,35,.55);padding:8px 12px;border-radius:12px;font-size:13px;backdrop-filter:blur(4px)}
@@ -43,6 +44,7 @@
 <body>
 <canvas id="game"></canvas>
 <div id="topbar" class="panel">⭐ Étoiles : <b id="starCount">0</b> / 32 &nbsp;·&nbsp; 🕹 2<sup>e</sup> joueur : touche <b>P</b></div>
+<div id="missionHud" class="panel" style="display:none"></div>
 <div id="fps" class="panel">FPS : --</div>
 <div id="p1panel" class="panel"><b style="color:#6ab7ff">Joueur 1</b><div class="hpbar"><div class="hpfill" id="hp1"></div></div>🪙 <span id="coins1">40</span> &nbsp; 👟 <span id="spd1">1</span> &nbsp; 🦘 <span id="jmp1">1</span><div class="fuelbar" id="fuelwrap1"><div class="fuelfill" id="fuel1"></div></div><div class="hpbar" id="carwrap1" style="display:none;height:8px"><div class="hpfill" id="carhp1" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
 <div id="p2panel" class="panel"><b style="color:#ff8a8a">Joueur 2</b><div class="hpbar"><div class="hpfill" id="hp2"></div></div>🪙 <span id="coins2">40</span> &nbsp; 👟 <span id="spd2">1</span> &nbsp; 🦘 <span id="jmp2">1</span><div class="fuelbar" id="fuelwrap2"><div class="fuelfill" id="fuel2"></div></div><div class="hpbar" id="carwrap2" style="display:none;height:8px"><div class="hpfill" id="carhp2" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
