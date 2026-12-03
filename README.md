@@ -1,6 +1,6 @@
 # 🌍 Open World 3D — Aventure
 
-Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS**.
+Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS**, avec **textures haute qualité générées proceduralement** (façades détaillées, asphalte granuleux fissuré, pavés, sable strié, toits gravillonnés, herbe dense).
 
 ## 🎮 Jouer
 

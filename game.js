@@ -103,7 +103,10 @@ function hollowBuilding(x, z, w, d, h, color, doorSide, doorW, wallOpts = {}) {
       else solid(s.cx - t / 2, s.cz - s.sw / 2, s.cx + t / 2, s.cz + s.sw / 2);
     }
   }
-  const roof = box(w + 1, 0.8, d + 1, wallOpts.roof || '#5a5f66', x, h + 0.4, z);
+  const roofT = roofTexBase.clone();
+  roofT.needsUpdate = true;
+  roofT.repeat.set(Math.max(2, Math.round(w / 8)), Math.max(2, Math.round(d / 8)));
+  const roof = box(w + 1, 0.8, d + 1, wallOpts.roof || '#5a5f66', x, h + 0.4, z, { material: new THREE.MeshStandardMaterial({ color: wallOpts.roof || '#5a5f66', map: roofT, roughness: 0.95 }) });
   const floor = box(w - 1, 0.15, d - 1, wallOpts.floor || '#c9c2b2', x, 0.08, z, { noShadow: true });
   return { roof, floor };
 }
@@ -124,18 +127,156 @@ function noiseTexture(base, dots, dotColors, size = 256, count = 900) {
   return t;
 }
 function windowTexture(wall, lit) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
   const g = c.getContext('2d');
-  g.fillStyle = wall; g.fillRect(0, 0, 256, 512);
-  for (let y = 14; y < 500; y += 38) for (let x = 14; x < 244; x += 34) {
-    g.fillStyle = '#f2f2ec';
-    g.fillRect(x - 3, y - 3, 28, 32);
-    g.fillStyle = Math.random() < 0.45 ? lit : '#9fc2dd';
-    g.fillRect(x, y, 22, 26);
-    g.fillStyle = 'rgba(255,255,255,0.25)';
-    g.fillRect(x, y, 22, 8);
+  g.fillStyle = wall; g.fillRect(0, 0, 512, 1024);
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.05)';
+    g.fillRect(Math.random() * 512, Math.random() * 1024, 2 + Math.random() * 3, 2 + Math.random() * 3);
+  }
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, 'rgba(255,255,255,0.06)');
+  grad.addColorStop(0.5, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, 'rgba(0,0,0,0.1)');
+  g.fillStyle = grad; g.fillRect(0, 0, 512, 1024);
+  g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 1;
+  for (let by = 26; by < 1024; by += 10) {
+    g.beginPath(); g.moveTo(0, by); g.lineTo(512, by); g.stroke();
+  }
+  for (let y = 34; y < 1000; y += 88) {
+    g.fillStyle = 'rgba(0,0,0,0.13)';
+    g.fillRect(0, y + 64, 512, 5);
+    for (let x = 30; x < 486; x += 76) {
+      g.fillStyle = 'rgba(0,0,0,0.18)';
+      g.fillRect(x - 5, y - 5, 56, 66);
+      g.fillStyle = 'rgba(255,255,255,0.55)';
+      g.fillRect(x - 6, y + 61, 58, 7);
+      g.fillStyle = '#e8e4da';
+      g.fillRect(x - 4, y - 4, 52, 62);
+      g.fillStyle = 'rgba(0,0,0,0.22)';
+      g.fillRect(x - 1, y - 1, 46, 56);
+      const sky = g.createLinearGradient(x, y, x, y + 54);
+      sky.addColorStop(0, '#cfe4f2');
+      sky.addColorStop(0.55, '#a8c8de');
+      sky.addColorStop(1, '#8fb4cc');
+      g.fillStyle = sky;
+      g.fillRect(x + 2, y + 2, 40, 52);
+      const r = Math.random();
+      if (r < 0.42) {
+        g.fillStyle = lit;
+        g.globalAlpha = 0.75 + Math.random() * 0.25;
+        g.fillRect(x + 2, y + 2, 40, 52);
+        g.globalAlpha = 1;
+        g.fillStyle = 'rgba(40,25,10,0.5)';
+        if (Math.random() < 0.5) g.fillRect(x + 2, y + 26, 40, 28);
+      } else if (r < 0.55) {
+        g.fillStyle = 'rgba(245,240,220,0.85)';
+        g.fillRect(x + 8 + Math.random() * 18, y + 2, 14, 52);
+      }
+      g.fillStyle = 'rgba(255,255,255,0.3)';
+      g.beginPath(); g.moveTo(x + 2, y + 40); g.lineTo(x + 42, y + 2); g.lineTo(x + 42, y + 14); g.lineTo(x + 10, y + 54); g.closePath(); g.fill();
+      g.strokeStyle = '#3a3f45'; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(x + 22, y + 2); g.lineTo(x + 22, y + 54); g.stroke();
+      g.beginPath(); g.moveTo(x + 2, y + 28); g.lineTo(x + 42, y + 28); g.stroke();
+      g.strokeStyle = '#585d63'; g.lineWidth = 2;
+      g.strokeRect(x + 2, y + 2, 40, 52);
+    }
   }
   const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function asphaltTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#3d4149'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) {
+    const v = Math.random();
+    g.fillStyle = v < 0.4 ? 'rgba(255,255,255,0.06)' : v < 0.8 ? 'rgba(0,0,0,0.09)' : 'rgba(160,165,175,0.12)';
+    g.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+  for (let i = 0; i < 14; i++) {
+    g.strokeStyle = 'rgba(15,17,20,0.5)';
+    g.lineWidth = 1 + Math.random() * 1.5;
+    let cx = Math.random() * 512, cy = Math.random() * 512;
+    g.beginPath(); g.moveTo(cx, cy);
+    for (let s = 0; s < 6; s++) {
+      cx += (Math.random() - 0.5) * 90; cy += (Math.random() - 0.5) * 90;
+      g.lineTo(cx, cy);
+    }
+    g.stroke();
+  }
+  for (let i = 0; i < 6; i++) {
+    g.fillStyle = 'rgba(90,95,100,0.18)';
+    g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 30 + Math.random() * 50, 20 + Math.random() * 30, Math.random() * 3, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function pavementTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#b4b0a5'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 5000; i++) {
+    g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.07)';
+    g.fillRect(Math.random() * 512, Math.random() * 512, 1.5, 1.5);
+  }
+  g.strokeStyle = 'rgba(60,58,52,0.55)'; g.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) {
+    g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke();
+    g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke();
+  }
+  for (let i = 0; i < 10; i++) {
+    g.fillStyle = 'rgba(120,118,105,0.25)';
+    g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 8 + Math.random() * 22, 6 + Math.random() * 14, Math.random() * 3, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function sandTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#dcc994'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 7000; i++) {
+    const v = Math.random();
+    g.fillStyle = v < 0.45 ? 'rgba(255,255,255,0.1)' : v < 0.85 ? 'rgba(160,130,80,0.12)' : 'rgba(120,95,60,0.14)';
+    g.fillRect(Math.random() * 512, Math.random() * 512, 1.5, 1.5);
+  }
+  g.strokeStyle = 'rgba(190,165,115,0.25)'; g.lineWidth = 2;
+  for (let i = 0; i < 40; i++) {
+    const ry = Math.random() * 512;
+    g.beginPath(); g.moveTo(0, ry);
+    for (let rx = 0; rx <= 512; rx += 32) g.lineTo(rx, ry + Math.sin(rx / 40 + i) * 5);
+    g.stroke();
+  }
+  for (let i = 0; i < 30; i++) {
+    g.fillStyle = 'rgba(240,238,225,0.7)';
+    g.beginPath(); g.arc(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 2.5, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+function roofTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#8a8a88'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 4200; i++) {
+    const v = Math.random();
+    g.fillStyle = v < 0.4 ? 'rgba(255,255,255,0.12)' : v < 0.8 ? 'rgba(0,0,0,0.14)' : 'rgba(120,110,100,0.2)';
+    g.beginPath(); g.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 0, 7); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
@@ -149,7 +290,13 @@ function grassTexture() {
     g.ellipse(Math.random() * 1024, Math.random() * 1024, 30 + Math.random() * 90, 20 + Math.random() * 70, Math.random() * 3, 0, 7);
     g.fill();
   }
-  for (let i = 0; i < 7000; i++) {
+  for (let i = 0; i < 26; i++) {
+    g.fillStyle = 'rgba(125,105,70,0.13)';
+    g.beginPath();
+    g.ellipse(Math.random() * 1024, Math.random() * 1024, 15 + Math.random() * 40, 10 + Math.random() * 25, Math.random() * 3, 0, 7);
+    g.fill();
+  }
+  for (let i = 0; i < 11000; i++) {
     g.strokeStyle = ['#4e7d3c', '#57893f', '#6aa64c', '#7ab457', '#5d9146', '#6f9e42'][(Math.random() * 6) | 0];
     g.globalAlpha = 0.3 + Math.random() * 0.45;
     g.lineWidth = 1 + Math.random();
@@ -168,8 +315,10 @@ function grassTexture() {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
   return t;
 }
+const roofTexBase = roofTexture();
 const grassTex = grassTexture();
 grassTex.repeat.set(44, 44);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1 }));
@@ -177,9 +326,15 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
 
-const roadMat = mat('#3d4149', { roughness: 0.95 });
+const asphaltTexBase = asphaltTexture();
+function roadMatFor(w, d) {
+  const tex = asphaltTexBase.clone();
+  tex.needsUpdate = true;
+  tex.repeat.set(Math.max(1, Math.round(w / 9)), Math.max(1, Math.round(d / 9)));
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 });
+}
 function road(x, z, w, d, ry = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), roadMat);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), roadMatFor(w, d));
   m.rotation.x = -Math.PI / 2; m.rotation.z = ry;
   m.position.set(x, 0.06, z);
   m.receiveShadow = true;
@@ -193,11 +348,17 @@ function markLine(x, z, len, horizontal) {
 }
 road(0, 0, 620, 16, 0);
 road(0, 0, 16, 620, Math.PI / 2);
-const walkMat = mat('#b9b5aa', { roughness: 0.95 });
+const pavementTexBase = pavementTexture();
+function walkMatFor(w, d) {
+  const tex = pavementTexBase.clone();
+  tex.needsUpdate = true;
+  tex.repeat.set(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(d / 2)));
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 });
+}
 for (const s of [-9.6, 9.6]) {
-  const w1 = new THREE.Mesh(new THREE.PlaneGeometry(620, 3), walkMat);
+  const w1 = new THREE.Mesh(new THREE.PlaneGeometry(620, 3), walkMatFor(620, 3));
   w1.rotation.x = -Math.PI / 2; w1.position.set(0, 0.045, s); w1.receiveShadow = true; scene.add(w1);
-  const w2 = new THREE.Mesh(new THREE.PlaneGeometry(3, 620), walkMat);
+  const w2 = new THREE.Mesh(new THREE.PlaneGeometry(3, 620), walkMatFor(3, 620));
   w2.rotation.x = -Math.PI / 2; w2.position.set(s, 0.045, 0); w2.receiveShadow = true; scene.add(w2);
 }
 for (let s = -280; s <= 280; s += 112) { road(s, 0, 16, 560, Math.PI / 2); road(0, s, 560, 16); }
@@ -233,7 +394,11 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(3000, 640), new THREE.MeshS
 water.rotation.x = -Math.PI / 2;
 water.position.set(0, 0.45, 1020);
 scene.add(water);
-const beach = new THREE.Mesh(new THREE.CircleGeometry(172, 48), mat('#d8c48a'));
+const sandTexBase = sandTexture();
+const beachTex = sandTexBase.clone();
+beachTex.needsUpdate = true;
+beachTex.repeat.set(26, 26);
+const beach = new THREE.Mesh(new THREE.CircleGeometry(172, 48), new THREE.MeshStandardMaterial({ map: beachTex, roughness: 1 }));
 beach.rotation.x = -Math.PI / 2;
 beach.position.set(0, 0.5, 950);
 beach.receiveShadow = true;
@@ -276,7 +441,10 @@ box(10, 0.6, 10, '#c23b3b', tower.position.x, 28.3, tower.position.z);
 box(3, 3, 0.4, '#7ec8ff', tower.position.x, 20, tower.position.z + 4.1);
 PLATFORMS.push({ x1: -6, z1: 900, x2: 6, z2: 1000, h: 2.3 });
 
-const sandStrip = new THREE.Mesh(new THREE.PlaneGeometry(760, 34), mat('#e0cd96', { roughness: 1 }));
+const stripTex = sandTexBase.clone();
+stripTex.needsUpdate = true;
+stripTex.repeat.set(90, 4);
+const sandStrip = new THREE.Mesh(new THREE.PlaneGeometry(760, 34), new THREE.MeshStandardMaterial({ map: stripTex, roughness: 1 }));
 sandStrip.rotation.x = -Math.PI / 2;
 sandStrip.position.set(0, 0.12, 692);
 sandStrip.receiveShadow = true;
@@ -529,7 +697,12 @@ for (let i = 0; i < 4; i++) {
 
 function buildCityBuilding(x, z, w, d, h, color, style, name, accent) {
   const tex = windowTexture(color, '#ffe9a8');
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75 }));
+  const wallMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75 });
+  const topT = roofTexBase.clone();
+  topT.needsUpdate = true;
+  topT.repeat.set(Math.max(2, Math.round(w / 8)), Math.max(2, Math.round(d / 8)));
+  const topMat = new THREE.MeshStandardMaterial({ color: '#6a6d72', map: topT, roughness: 0.95 });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [wallMat, wallMat, topMat, wallMat, wallMat, wallMat]);
   m.position.set(x, h / 2, z);
   m.castShadow = true; m.receiveShadow = true;
   scene.add(m);
