@@ -535,18 +535,26 @@ function buildCityBuilding(x, z, w, d, h, color, style, name, accent) {
   scene.add(m);
   solid(x - w / 2, z - d / 2, x + w / 2, z + d / 2);
   const front = z + d / 2;
+  if (style !== 'office') box(w + 0.6, 0.5, d + 0.6, '#a29c90', x, 0.25, z, { noShadow: true });
   if (style === 'tower') {
     box(w + 1, 1.2, d + 1, '#4a4f57', x, h + 0.6, z, { noShadow: true });
+    box(w + 1.5, 0.5, d + 1.5, accent || '#8a94a2', x, h + 1.4, z, { noShadow: true });
+    for (const cx2 of [-1, 1]) for (const cz2 of [-1, 1]) {
+      box(w * 0.09, h, d * 0.09, '#cfd6dc', x + cx2 * (w / 2 - w * 0.045), h / 2, z + cz2 * (d / 2 - d * 0.045), { noShadow: true });
+    }
     for (const [ax, az] of [[x - w * 0.25, z - d * 0.2], [x + w * 0.2, z + d * 0.25]]) box(2.2, 1.2, 1.6, '#8a8f96', ax, h + 1.7, az, { noShadow: true });
     addBoxSolid(0.18, 6, 0.18, '#b03a3a', x + w * 0.3, h + 4, z - d * 0.3, { noShadow: true });
     const warn = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 6), mat('#ff4444', { emissive: 0x881111 }));
     warn.position.set(x + w * 0.3, h + 7.2, z - d * 0.3);
     scene.add(warn);
-    box(w * 0.4, 0.35, 1.8, '#3a4a5c', x, 3.5, front + 0.7);
+    box(w * 0.4, 0.35, 1.8, accent || '#3a4a5c', x, 3.5, front + 0.7);
     box(2.2, 2.8, 0.3, '#24344a', x, 1.4, front + 0.05);
+    box(2.6, 0.2, 0.4, '#cfd6dc', x, 2.9, front + 0.08, { noShadow: true });
+    for (const wx of [-w * 0.3, w * 0.3]) box(2, 2.2, 0.2, glassMat, x + wx, 1.5, front + 0.04);
     for (const by of [h * 0.35, h * 0.6, h * 0.85]) {
       const bal = box(w * 0.5, 0.2, 1, '#c8ccd2', x, by, front + 0.5, { noShadow: true });
       bal.castShadow = true;
+      box(w * 0.5, 0.5, 0.12, glassMat, x, by + 0.35, front + 0.95, { noShadow: true });
     }
   } else if (style === 'house') {
     const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 4.5, 4), mat(accent || '#a0432e'));
@@ -554,24 +562,54 @@ function buildCityBuilding(x, z, w, d, h, color, style, name, accent) {
     roof.rotation.y = Math.PI / 4;
     roof.castShadow = true;
     scene.add(roof);
+    box(w * 0.7, 0.3, d * 0.7, accent || '#a0432e', x, h + 0.35, z, { noShadow: true });
     addBoxSolid(1, 2.2, 1, '#8a7466', x + w * 0.28, h + 1.2, z - d * 0.25);
+    box(0.6, 1.4, 0.6, '#8a8f96', x + w * 0.28, h + 2.7, z - d * 0.25, { noShadow: true });
     box(1.6, 2.6, 0.3, '#5a3a24', x, 1.3, front + 0.05);
+    box(0.3, 2.4, 0.12, '#f2f2ec', x - 1, 1.3, front + 0.1, { noShadow: true });
+    box(0.3, 2.4, 0.12, '#f2f2ec', x + 1, 1.3, front + 0.1, { noShadow: true });
     box(2.6, 0.25, 1.4, '#9a9a94', x, 0.15, front + 0.9);
+    box(1.2, 0.12, 0.8, '#9a948a', x + 1.8, 0.1, front + 2, { noShadow: true });
+    box(1.2, 0.12, 0.8, '#9a948a', x + 1.8, 0.1, front + 3.4, { noShadow: true });
     for (const wx of [-w * 0.28, w * 0.28]) {
       box(1.6, 1.4, 0.15, '#a8cbe0', x + wx, 2.8, front + 0.06);
       box(1.9, 0.15, 0.25, '#f2f2ec', x + wx, 2, front + 0.06);
       box(1.9, 0.15, 0.25, '#f2f2ec', x + wx, 3.6, front + 0.06);
+      box(0.35, 1.5, 0.12, accent || '#5a7a9a', x + wx - 1.05, 2.8, front + 0.08, { noShadow: true });
+      box(0.35, 1.5, 0.12, accent || '#5a7a9a', x + wx + 1.05, 2.8, front + 0.08, { noShadow: true });
+      box(1.6, 0.18, 0.3, '#4a7a3a', x + wx, 2, front + 0.14, { noShadow: true });
+      box(0.16, 0.16, 0.16, '#e05a5a', x + wx - 0.4, 2.16, front + 0.16, { noShadow: true });
+      box(0.16, 0.16, 0.16, '#f0d060', x + wx + 0.4, 2.16, front + 0.16, { noShadow: true });
     }
+    const bush1 = new THREE.Mesh(new THREE.SphereGeometry(0.7, 7, 6), mat('#3e6a30', { flatShading: true }));
+    bush1.position.set(x - w * 0.42, 0.5, front + 1.2);
+    bush1.castShadow = true;
+    scene.add(bush1);
+    const bush2 = bush1.clone();
+    bush2.position.set(x + w * 0.42, 0.6, front + 1.6);
+    bush2.scale.setScalar(1.2);
+    scene.add(bush2);
   } else if (style === 'office') {
     box(w * 0.5, 0.8, d * 0.5, '#7a828a', x, h + 0.9, z, { noShadow: true });
+    addBoxSolid(0.14, 5, 0.14, '#b8bec6', x - w * 0.3, h + 3, z, { noShadow: true });
     box(w, 1.2, 0.3, accent || '#31465c', x, h * 0.72, front + 0.02);
-    box(3, 3, 0.3, '#b8d8ea', x - w * 0.22, 1.5, front + 0.06);
+    for (const px2 of [-w * 0.42, 0, w * 0.42]) box(0.5, h * 0.6, 0.25, '#d4d9de', x + px2, h * 0.3, front + 0.06, { noShadow: true });
+    box(w * 0.75, 0.35, 1.6, accent || '#31465c', x, 3.9, front + 0.6);
+    box(3, 3, 0.3, glassMat, x - w * 0.22, 1.5, front + 0.06);
     box(2.2, 2.8, 0.3, '#24344a', x + w * 0.15, 1.4, front + 0.05);
     box(w + 0.5, 0.4, d + 0.5, '#5a6068', x, 0.2, z, { noShadow: true });
+    for (const wx of [-w * 0.28, w * 0.24]) box(1.8, 1.2, 0.15, glassMat, x + wx, h * 0.5, front + 0.04);
   } else if (style === 'shop') {
-    box(w, 1, 2.4, accent || '#e0645a', x, 3.6, front + 0.8);
+    box(w, 0.9, 2.5, accent || '#e0645a', x, 3.55, front + 0.8);
+    for (let ai = 0; ai < 5; ai++) box(w / 5, 0.94, 2.52, ai % 2 ? '#f2efe6' : (accent || '#e0645a'), x - w / 2 + w / 10 + ai * w / 5, 3.55, front + 0.81, { noShadow: true });
     box(2, 2.8, 0.3, '#24344a', x, 1.4, front + 0.05);
-    for (const wx of [-w * 0.3, w * 0.3]) box(2.4, 1.8, 0.15, '#a8cbe0', x + wx, 2.6, front + 0.06);
+    box(2.3, 0.25, 0.4, accent || '#e0645a', x, 2.95, front + 0.1, { noShadow: true });
+    for (const wx of [-w * 0.3, w * 0.3]) {
+      box(2.4, 1.8, 0.15, '#a8cbe0', x + wx, 2.6, front + 0.06);
+      box(0.8, 0.5, 0.5, '#c8963e', x + wx - 0.4, 2.2, front + 0.3, { noShadow: true });
+      box(0.6, 0.35, 0.5, '#4a7a3a', x + wx + 0.5, 2.25, front + 0.3, { noShadow: true });
+      box(2.4, 0.18, 0.3, '#4a7a3a', x + wx, 1.6, front + 0.14, { noShadow: true });
+    }
   }
   if (name && style !== 'house') textPanel(name, Math.min(w * 0.5, 8), 1.3, accent || '#223047', '#ffe9a8', x, 4.7, front + 0.14);
   return m;
@@ -580,13 +618,102 @@ const citySpecs = [
   [-80, -90, 24, 22, 34, '#d3dde3', 'tower', 'TOUR HORIZON', '#2a5ca8'], [-80, 90, 22, 20, 18, '#ecc9a4', 'house', null, '#a0432e'],
   [80, -90, 26, 24, 46, '#b9cfe4', 'tower', 'TOUR MIRADOR', '#c23b3b'], [80, 90, 20, 20, 14, '#e6b888', 'house', null, '#7a5a8c'],
   [-190, -90, 22, 20, 26, '#e5d9c4', 'office', 'AGENCE IMMO', '#2f6fc2'], [-190, 90, 24, 22, 40, '#c3d5e8', 'tower', 'TOUR AZUR', '#2a5ca8'],
-  [190, -90, 24, 22, 30, '#e6cdaa', 'office', 'BANQUE DU PARC', '#1d4a2f'], [190, 90, 22, 20, 22, '#efe3c8', 'house', null, '#3aa05a'],
+  [190, -90, 24, 22, 30, '#e6cdaa', 'office', 'SIÈGE DU PARC', '#1d4a2f'], [190, 90, 22, 20, 22, '#efe3c8', 'house', null, '#3aa05a'],
   [-80, -200, 22, 22, 22, '#f4ecdc', 'house', null, '#c88a2a'], [-80, 200, 26, 22, 52, '#a9c4dc', 'tower', 'TOUR CRISTAL', '#4ab8b8'],
   [80, -200, 24, 22, 26, '#ecd6b4', 'office', 'PHARMACIE CENTRALE', '#2f8a5a'], [80, 200, 20, 20, 16, '#e6cbaa', 'house', null, '#8a3a22'],
   [-190, -200, 22, 22, 36, '#cfc6e4', 'tower', 'TOUR OPALINE', '#9a5ac8'], [-190, 200, 24, 22, 20, '#f0e2c4', 'house', null, '#5a8ac8'],
   [190, -200, 22, 22, 44, '#c2ded4', 'tower', 'TOUR VERTE', '#3aa05a'], [190, 200, 24, 20, 28, '#e6cfae', 'shop', 'BOULANGERIE MARCEL', '#e0645a'],
 ];
 for (const s of citySpecs) buildCityBuilding(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8]);
+
+hollowBuilding(28, -112, 36, 26, 15, '#e6e0d2', 'w', 7, { roof: '#b8a86a', floor: '#e2ddd4', material: new THREE.MeshStandardMaterial({ map: windowTexture('#e6e0d2', '#ffe9a8'), roughness: 0.5, metalness: 0.15 }) });
+textPanel('BANQUE POPULAIRE', 10, 1.8, '#1d2a3f', '#ffd34d', 9.2, 13.5, -112, -Math.PI / 2);
+for (let ci = 0; ci < 6; ci++) {
+  const cz2 = -122.5 + ci * 4.2;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 12, 12), mat('#f0ebe0', { roughness: 0.4 }));
+  col.position.set(8.8, 6, cz2);
+  col.castShadow = true;
+  scene.add(col);
+  solidCyl(8.8, cz2, 0.95);
+  box(1.9, 0.3, 1.9, '#e0dacb', 8.8, 0.15, cz2, { noShadow: true });
+  box(1.7, 0.35, 1.7, '#e0dacb', 8.8, 12.15, cz2, { noShadow: true });
+}
+box(2, 1.4, 24, '#e8e2d4', 8.8, 13.7, -112);
+box(2.6, 0.5, 25, '#d8d2c4', 8.8, 14.6, -112);
+box(0.2, 0.25, 23.6, mat('#d4af37', { metalness: 0.8, roughness: 0.3 }), 9.6, 12.9, -112, { noShadow: true });
+box(2.4, 0.26, 13, '#d8d2c4', 8.3, 0.13, -112, { noShadow: true });
+box(2.4, 0.26, 13, '#e2dcd0', 6.6, 0.13, -112, { noShadow: true });
+for (const bz2 of [-106.5, -117.5]) {
+  addBoxSolid(0.15, 4, 0.15, '#6a5a3a', 9.4, 2, bz2);
+  box(1.1, 2.4, 0.08, '#a03030', 9.4, 3.4, bz2, { noShadow: true });
+}
+for (const [kx2, kz2] of [[20, -106], [20, -118], [36, -106], [36, -118]]) {
+  const kcol = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 15, 12), mat('#ece7db', { roughness: 0.4 }));
+  kcol.position.set(kx2, 7.5, kz2);
+  kcol.castShadow = true;
+  scene.add(kcol);
+  solidCyl(kx2, kz2, 0.9);
+}
+for (const chx of [22, 34]) {
+  const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 6), mat('#8a7a30', { metalness: 0.7 }));
+  chain.position.set(chx, 13.2, -112);
+  scene.add(chain);
+  const glow = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), mat('#ffe9a8', { emissive: 0xaa8833 }));
+  glow.position.set(chx, 11.4, -112);
+  scene.add(glow);
+}
+const bankLight = new THREE.PointLight(0xffe8c0, 80, 110);
+bankLight.position.set(28, 11, -112);
+scene.add(bankLight);
+for (const dz2 of [-104, -112, -120]) {
+  box(1.8, 1.1, 4, '#7a5230', 42.6, 0.55, dz2);
+  solid(41.7, dz2 - 2, 43.5, dz2 + 2);
+  const bg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.5, 4), glassMat);
+  bg.position.set(42.6, 2.4, dz2);
+  scene.add(bg);
+  box(0.7, 0.5, 0.6, '#20242c', 42.6, 1.4, dz2 + 1, { noShadow: true });
+  for (const ms of [-1, 1]) box(0.5, 0.22, 0.9, '#4a8a4a', 42.6, 1.2, dz2 + ms * 1.4, { noShadow: true });
+}
+for (let ri = 0; ri < 4; ri++) {
+  const rz2 = -106 - ri * 4;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1, 8), mat('#c8b060', { metalness: 0.7 }));
+  post.position.set(24, 0.5, rz2);
+  scene.add(post);
+  solidCyl(24, rz2, 0.15);
+  if (ri < 3) box(0.08, 0.07, 3.9, '#a03030', 24, 0.85, rz2 - 2, { noShadow: true });
+}
+box(0.6, 10, 10.6, '#d0cabd', 36, 5, -120);
+solid(35.7, -125.3, 36.3, -114.7);
+box(5.5, 10, 0.6, '#d0cabd', 38.75, 5, -115);
+solid(36, -115.3, 41.5, -114.7);
+box(1.7, 10, 0.6, '#d0cabd', 44.85, 5, -115);
+solid(44, -115.3, 45.7, -114.7);
+const vaultRim = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.25, 24), mat('#8a7a30', { metalness: 0.8, roughness: 0.3 }));
+vaultRim.rotation.x = Math.PI / 2;
+vaultRim.position.set(42.75, 2.8, -114.9);
+scene.add(vaultRim);
+const vaultDoor = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 0.5, 24), mat('#c8a832', { metalness: 0.85, roughness: 0.25 }));
+vaultDoor.rotation.x = Math.PI / 2;
+vaultDoor.rotation.y = 0.5;
+vaultDoor.position.set(40.8, 2.8, -113.4);
+vaultDoor.castShadow = true;
+scene.add(vaultDoor);
+for (const sp of [0, 2.1, 4.2]) {
+  const spoke = box(0.18, 3.6, 0.12, '#8a7a30', 40.8, 2.8, -113.1, { noShadow: true });
+  spoke.rotation.z = sp;
+}
+textPanel('SALLE DES COFFRES', 4.4, 0.8, '#1d2a3f', '#ffd34d', 42.75, 6.6, -114.6);
+for (let gs = 0; gs < 3; gs++) {
+  const gx2 = 39.5 + gs * 2.2, gz2 = -121.5 - (gs % 2);
+  for (let gb = 0; gb < 4; gb++) box(0.5, 0.16, 0.26, mat('#e8c23a', { metalness: 0.85, roughness: 0.25 }), gx2 + (gb % 2) * 0.55, 0.28 + Math.floor(gb / 2) * 0.17, gz2, { noShadow: true });
+}
+for (let ms2 = 0; ms2 < 4; ms2++) box(0.42, 0.24, 0.8, '#4a8a4a', 40 + (ms2 % 2) * 0.6, 0.14 + Math.floor(ms2 / 2) * 0.26, -118.5, { noShadow: true });
+const pedestal = box(1, 1.2, 1, '#d0cabd', 44.5, 0.6, -121.5);
+solid(44, -122, 45, -121);
+const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), mat('#4ae0d8', { emissive: 0x1a6a66, metalness: 0.6, roughness: 0.2 }));
+gem.position.set(44.5, 1.7, -121.5);
+gem.castShadow = true;
+scene.add(gem);
 
 hollowBuilding(0, 110, 30, 20, 9, '#e8dcc8', 'n', 6, { roof: '#c23b3b', material: new THREE.MeshStandardMaterial({ map: windowTexture('#e8dcc8', '#ffe9a8'), roughness: 0.7 }) });
 box(8, 0.4, 3, '#8c8c94', 0, 4.7, 98);

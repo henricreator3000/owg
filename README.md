@@ -8,7 +8,8 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🗺️ La carte
 
-- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, banque, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic
+- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic — chaque bâtiment est **embelli** : soubassements en pierre, pilastres, volets, jardinières fleuries, auvents rayés, vitrines, auvents d'entrée, antennes
+- **🏦 Banque Populaire** : grande banque **explorable** au centre-ville — façade classique avec **colonnade** et chapiteaux dorés, lustres, comptoirs des guichets avec vitres et billets, ligne de queue à cordes rouges, et la **Salle des Coffres** ouverte sur les lingots d'or, liasses de billets et un **diamant géant** sur son socle
 - **Plage animée** : promenade en bois, palmiers, parasols, serviettes, ballons, **poste de secours**, terrain de volley, bouées flottantes, jetée rocheuse — et des **baigneuses en maillot de bain** qui bronzyent/se promènent
 - **2 grandes gares européennes** (Gare de l'Est / Gare de l'Ouest) : halls **explorables** avec **guichet de billetterie**, distributeurs de tickets, horloge monumentale, grandes arches vitrées, quais couverts allongés avec enseignes suspendues, panneaux des départs — reliées par une **vraie voie ferrée** (ballast, traverses, **2 rails en acier**). Le train détaillé (nez incliné, phares, pantographe, bogies) est **conduisible en gare** et ne traverse plus aucun mur !
 - **Aéroport international** : **grand terminal explorable** (fenêtres toute hauteur, **postes de douane**, 3 **portes d'embarquement A1-A3** avec passerelles, salle d'attente, panneau des départs), tour de contrôle, **grillages** tout autour, **3 avions** : le **Boeing 737** pilotable + 2 avions au repos ultra-détaillés (A320, E190)
