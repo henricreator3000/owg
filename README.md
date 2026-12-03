@@ -8,18 +8,20 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🗺️ La carte
 
-- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic — chaque bâtiment est **embelli** : soubassements en pierre, pilastres, volets, jardinières fleuries, auvents rayés, vitrines, auvents d'entrée, antennes
+- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic — chaque bâtiment est **embelli ET unique** : soubassements en pierre, pilastres, volets, jardinières fleuries, auvents rayés, vitrines, et un **toit signature différent** pour chacun (flèche dorée, héliport, jardin sur les toits, château d'eau, panneau publicitaire, double antenne) + porches, pergolas, oriels, horloges, ailerons
 - **🏦 Banque Populaire** : grande banque **explorable** au centre-ville — façade classique avec **colonnade** et chapiteaux dorés, lustres, comptoirs des guichets avec vitres et billets, ligne de queue à cordes rouges, et la **Salle des Coffres** ouverte sur les lingots d'or, liasses de billets et un **diamant géant** sur son socle
+- **🛍️ Grand Centre Commercial** : immense bâtiment **explorable** à l'ouest de la ville — verrière lumineuse, **mezzanine** accessible par un grand **escalator**, 5 boutiques (Vêtements, Sport, Jeux vidéo, Parfums, **Supermarché**) avec mannequins et portants, **food court** en haut, fontaine à jet d'eau, jardinières, parking devant
+- **🌾 Grandes plaines** : à l'est, une immense prairie avec **éoliennes en rotation**, meules de foin, arbres, fleurs sauvages, vaches, clôtures en bois et une piste de terre
 - **Plage animée** : promenade en bois, palmiers, parasols, serviettes, ballons, **poste de secours**, terrain de volley, bouées flottantes, jetée rocheuse — et des **baigneuses en maillot de bain** qui bronzyent/se promènent
 - **2 grandes gares européennes** (Gare de l'Est / Gare de l'Ouest) : halls **explorables** avec **guichet de billetterie**, distributeurs de tickets, horloge monumentale, grandes arches vitrées, quais couverts allongés avec enseignes suspendues, panneaux des départs — reliées par une **vraie voie ferrée** (ballast, traverses, **2 rails en acier**). Le train détaillé (nez incliné, phares, pantographe, bogies) est **conduisible en gare** et ne traverse plus aucun mur !
-- **Aéroport international** : **grand terminal explorable** (fenêtres toute hauteur, **postes de douane**, 3 **portes d'embarquement A1-A3** avec passerelles, salle d'attente, panneau des départs), tour de contrôle, **grillages** tout autour, **3 avions** : le **Boeing 737** pilotable + 2 avions au repos ultra-détaillés (A320, E190)
+- **Aéroport international** : **grand terminal explorable** (fenêtres toute hauteur, **postes de douane**, 3 **portes d'embarquement A1-A3** avec passerelles, salle d'attente, panneau des départs), tour de contrôle, **grillages** tout autour, **3 avions ultra-détaillés et TOUS pilotables** : Boeing 737, A320 et E190
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
 - **Ferme** : grange **explorable**, silo, champs cultivés
 - **Usine** **explorable** avec cheminées fumantes
-- **Montagne** claire à 2 sommets enneigés (détails rocheux, plaques de neige) avec **tunnel** éclairé qui la traverse et le **Refuge du Sommet** : immense bâtiment au bout de la route avec **cafétéria** (comptoir, pâtisseries, tables, carte) et baies vitrées
+- **Montagne stylée et précise** : 2 grands sommets à strates rocheuses, crêtes découpées, **pics de neige effilés**, **croix dorée au sommet** et 2 contreforts, avec **tunnel** éclairé qui la traverse et le **Refuge du Sommet** : immense bâtiment au bout de la route avec **cafétéria** (comptoir, pâtisseries, tables, carte) et baies vitrées
 - **Villa de luxe** perchée sur la montagne (terrasse + piscine) accessible par une rampe
 - **Île** avec phare et palmiers, reliée au continent par **2 ponts**
-- **30 étoiles** réparties sur toute la carte
+- **32 étoiles** réparties sur toute la carte (dont une au **centre commercial** et une dans les **plaines**)
 - **~110 PNJ** : hommes, femmes (robes, cheveux longs), baigneurs en maillot, snipers + faune du zoo
 
 ## 🌐 Multijoueur en ligne
@@ -47,14 +49,15 @@ Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **néce
 
 - **Voitures** détaillées (phares, antibrouillards, plaques, pot d'échappement, antenne, rétroviseurs) dont une **taxi jaune** et une **voiture de police** gyrophares bleu/rouge : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
 - **Train** : approche-toi d'une rame arrêtée en gare et `E` — haut/bas pour accélérer/freiner le long de la ligne
-- **Boeing 737** : à l'aéroport, `E` près de l'avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
+- **Avions** : les **3 avions** de l'aéroport (737, A320, E190) sont pilotables — `E` près d'un avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
 
 - **🚨 Police & prison** : frappe (`F`/`/`) ou renverse des habitants = niveau de recherche ★ ; à 3 étoiles, **deux voitures de police te poursuivent** — si elles t'attrapent (à pied ou arrêté) : écran **« ARRÊTÉ »**, partie terminée ! Reste tranquille 25 s et les étoiles s'effacent.
+- **100 fusils à ramasser** partout sur la carte ! Approche-toi et `E` pour le ramasser : il apparaît dans les mains du joueur, et `F`/`/` tire à distance (rayon lumineux) — ⚠️ toucher un habitant attire toujours la police !
 - **Snipers** postés près du tunnel, de la tour de contrôle et de l'aéroport (décors vivants).
 - **Écran partagé** automatique dès que le joueur 2 arrive.
 - **Barre de vie** : dégâts par les voitures, le train et la noyade ; régénération après 8 s sans dégât.
 - **Boutique-casier** (dans le bâtiment de la ville) : Médikit, Sprint+, Saut+, **Jetpack**, Bouclier, Étoiles x2.
-- **Objectif** : collecter les 30 étoiles → victoire !
+- **Objectif** : collecter les 32 étoiles → victoire !
 
 ## 🛠️ Développement
 

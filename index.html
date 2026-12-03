@@ -42,7 +42,7 @@
 </head>
 <body>
 <canvas id="game"></canvas>
-<div id="topbar" class="panel">⭐ Étoiles : <b id="starCount">0</b> / 30 &nbsp;·&nbsp; 🕹 2<sup>e</sup> joueur : touche <b>P</b></div>
+<div id="topbar" class="panel">⭐ Étoiles : <b id="starCount">0</b> / 32 &nbsp;·&nbsp; 🕹 2<sup>e</sup> joueur : touche <b>P</b></div>
 <div id="fps" class="panel">FPS : --</div>
 <div id="p1panel" class="panel"><b style="color:#6ab7ff">Joueur 1</b><div class="hpbar"><div class="hpfill" id="hp1"></div></div>🪙 <span id="coins1">40</span> &nbsp; 👟 <span id="spd1">1</span> &nbsp; 🦘 <span id="jmp1">1</span><div class="fuelbar" id="fuelwrap1"><div class="fuelfill" id="fuel1"></div></div><div class="hpbar" id="carwrap1" style="display:none;height:8px"><div class="hpfill" id="carhp1" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
 <div id="p2panel" class="panel"><b style="color:#ff8a8a">Joueur 2</b><div class="hpbar"><div class="hpfill" id="hp2"></div></div>🪙 <span id="coins2">40</span> &nbsp; 👟 <span id="spd2">1</span> &nbsp; 🦘 <span id="jmp2">1</span><div class="fuelbar" id="fuelwrap2"><div class="fuelfill" id="fuel2"></div></div><div class="hpbar" id="carwrap2" style="display:none;height:8px"><div class="hpfill" id="carhp2" style="background:linear-gradient(90deg,#2c8a4a,#5ad07a)"></div></div></div>
@@ -52,7 +52,7 @@
 <div id="shop"><h2>🔐 Casier &amp; Boutique</h2><div class="sub" id="shopSub"></div><div id="shopItems"></div><div class="sub" style="margin-top:10px">Touches 1-6 pour acheter · <b>E</b>/<b>Entrée</b> pour fermer</div></div>
 <div id="overlay"><h1>🌍 Open World 3D — Aventure</h1>
 <p>Explore une immense carte : <b>ville</b>, <b>2 gares</b> et son train, <b>aéroport</b> avec avion, <b>zoo</b>, <b>ferme</b>, <b>usine</b>, <b>montagne</b> avec <b>villa</b> et <b>tunnel</b>, <b>île</b> reliée par <b>2 ponts</b>.<br>
-Collecte les <b>30 étoiles</b> pour gagner, achète des améliorations aux <b>casiers</b>, conduis les voitures, monte dans le train !</p>
+Collecte les <b>32 étoiles</b> pour gagner, achète des améliorations aux <b>casiers</b>, conduis les voitures, monte dans le train !</p>
 <p><b>Joueur 1 :</b> ZQSD/WASD bouger · Espace sauter · E interagir/conduire · B boutique<br>
 <b>Joueur 2 (touche P) :</b> Flèches bouger · Maj droite sauter · Entrée interagir<br>
 <b>Souris :</b> clique sur l’écran pour verrouiller le pointeur et regarder autour de toi (Échap pour libérer)<br>
@@ -54144,6 +54144,131 @@ function buildCityBuilding(x, z, w, d, h, color, style, name, accent) {
       box(2.4, 0.18, 0.3, '#4a7a3a', x + wx, 1.6, front + 0.14, { noShadow: true });
     }
   }
+  const vrnd = mulberry32((Math.abs(Math.round(x * 73 + z * 131)) + 7) | 0);
+  const variant = Math.floor(vrnd() * 6);
+  const variant2 = Math.floor(vrnd() * 4);
+  if (variant2 === 0 && style !== 'house') {
+    for (const [qx, qz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(0.7, h * 0.55, 0.7, '#e8e2d4', x + qx * (w / 2 + 0.1), h * 0.28, z + qz * (d / 2 + 0.1), { noShadow: true });
+  } else if (variant2 === 1) {
+    box(w + 0.3, 0.25, d + 0.3, '#cfc8ba', x, h * 0.52, z, { noShadow: true });
+  } else if (variant2 === 2) {
+    box(3.4, 0.35, 2.2, '#c8ccd2', x - w * 0.22, 0.32, front + 1.2);
+    for (const px3 of [-1.4, 1.4]) addBoxSolid(0.35, 3.4, 0.35, '#d8d4c8', x - w * 0.22 + px3, 1.7, front + 1.9);
+    box(3.8, 0.3, 2.6, glassMat, x - w * 0.22, 3.6, front + 1.2, { noShadow: true });
+  } else {
+    for (const wx2 of [-w * 0.3, w * 0.3]) box(2.2, 0.2, 0.3, accent || '#c8b08a', x + wx2, 1.1, front + 0.07, { noShadow: true });
+  }
+  if (style === 'tower') {
+    if (variant === 0) {
+      box(w * 0.62, 3.4, d * 0.62, '#c2c8ce', x, h + 4, z);
+      box(w * 0.4, 2.8, d * 0.4, '#ccd2d8', x, h + 7.1, z);
+      addBoxSolid(0.3, 7, 0.3, '#9aa0a8', x, h + 12, z);
+      const spireBall = new THREE.Mesh(new THREE.SphereGeometry(0.7, 10, 8), mat('#d4af37', { metalness: 0.8, roughness: 0.3 }));
+      spireBall.position.set(x, h + 16, z);
+      scene.add(spireBall);
+    } else if (variant === 1) {
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.34, w * 0.34, 0.4, 20), mat('#3a4048', { roughness: 0.8 }));
+      pad.position.set(x, h + 1.7, z);
+      scene.add(pad);
+      for (const hpx of [-1.6, 1.6]) box(0.5, 0.16, 3.4, '#f2f4f6', x + hpx, h + 1.95, z, { noShadow: true });
+      box(2.7, 0.16, 0.5, '#f2f4f6', x, h + 1.95, z, { noShadow: true });
+    } else if (variant === 2) {
+      box(w * 0.6, 0.3, d * 0.5, '#5a8a4a', x, h + 1.5, z, { noShadow: true });
+      for (const gx of [-w * 0.18, w * 0.16]) {
+        addBoxSolid(0.25, 2, 0.25, '#6a4a2e', x + gx, h + 2.6, z);
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 6), mat('#3e8a38', { flatShading: true }));
+        crown.position.set(x + gx, h + 4, z);
+        scene.add(crown);
+      }
+      box(2.4, 0.35, 1, '#8a6a44', x, h + 1.8, z + d * 0.14);
+    } else if (variant === 3) {
+      for (const lx2 of [-1.4, 1.4]) for (const lz2 of [-1.4, 1.4]) addBoxSolid(0.22, 4, 0.22, '#8a8f96', x + w * 0.2 + lx2, h + 3.4, z - d * 0.15 + lz2);
+      const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 3, 12), mat('#a0785a', { roughness: 0.7 }));
+      tank.position.set(x + w * 0.2, h + 7, z - d * 0.15);
+      tank.castShadow = true;
+      scene.add(tank);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(1.9, 1.2, 12), mat('#7a5a42'));
+      cap.position.set(x + w * 0.2, h + 9.1, z - d * 0.15);
+      scene.add(cap);
+    } else if (variant === 4) {
+      for (const plx of [-w * 0.22, w * 0.22]) addBoxSolid(0.3, 6, 0.3, '#5a6068', x + plx, h + 3.4, z);
+      box(w * 0.56, 0.3, 0.3, '#5a6068', x, h + 6.4, z, { noShadow: true });
+      textPanel(['PUB', 'RADIO FM', 'SOLDES'][Math.floor(vrnd() * 3)], w * 0.42, 2, '#e04a3a', '#ffffff', x, h + 4.6, z + 0.2);
+    } else {
+      for (const anx of [-w * 0.24, w * 0.2]) {
+        addBoxSolid(0.22, 9 + vrnd() * 4, 0.22, '#b8bec6', x + anx, h + 6, z);
+        const bcn = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), mat('#ff4444', { emissive: 0x881111 }));
+        bcn.position.set(x + anx, h + 11.5, z);
+        scene.add(bcn);
+      }
+    }
+  } else if (style === 'house') {
+    if (variant === 0) {
+      box(4.4, 0.3, 2.6, '#b9b2a4', x, 0.3, front + 1.7);
+      for (const pp of [-1.8, 1.8]) addBoxSolid(0.3, 3, 0.3, '#f2efe6', x + pp, 1.8, front + 2.6);
+      box(5, 0.3, 3.2, accent || '#a0432e', x, 3.4, front + 1.9);
+    } else if (variant === 1) {
+      for (const pgx of [-2, 0, 2]) addBoxSolid(0.22, 2.6, 0.22, '#8a6a44', x + pgx, 1.3, front + 3.4);
+      box(5.4, 0.25, 2.2, '#8a6a44', x, 2.7, front + 3.4, { noShadow: true });
+      box(5.4, 0.2, 2.4, '#3e8a38', x, 2.55, front + 3.4, { noShadow: true });
+    } else if (variant === 2) {
+      box(2.6, 2, 1.2, '#a8cbe0', x + w * 0.3, 1.6, front + 0.55);
+      box(3, 0.25, 1.6, accent || '#a0432e', x + w * 0.3, 2.75, front + 0.55, { noShadow: true });
+    } else {
+      const shed = box(2.4, 2, 1.8, '#9a7a52', x - w * 0.38, 1, front + 2.4);
+      shed.castShadow = true;
+      const shedRoof = new THREE.Mesh(new THREE.ConeGeometry(1.6, 0.9, 4), mat('#5a4a3a'));
+      shedRoof.position.set(x - w * 0.38, 2.4, front + 2.4);
+      shedRoof.rotation.y = Math.PI / 4;
+      scene.add(shedRoof);
+      for (let fi = 0; fi < 3; fi++) addBoxSolid(0.14, 1, 0.14, '#a89880', x + w * 0.1 + fi * 0.7, 0.5, front + 3.2);
+    }
+  } else if (style === 'office') {
+    if (variant === 0) {
+      box(w * 0.7, 2.4, d * 0.7, '#c2c8ce', x, h + 2.2, z);
+      box(w * 0.5, 2, d * 0.5, '#ccd2d8', x, h + 4.4, z);
+    } else if (variant === 1) {
+      const glassCorner = new THREE.Mesh(new THREE.BoxGeometry(2.4, h, 2.4), glassMat);
+      glassCorner.position.set(x + w / 2 - 1.2, h / 2, z - d / 2 + 1.2);
+      scene.add(glassCorner);
+    } else if (variant === 2) {
+      const pad2 = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.35, 18), mat('#3a4048'));
+      pad2.position.set(x, h + 1.5, z);
+      scene.add(pad2);
+      const clock = new THREE.Mesh(new THREE.CircleGeometry(1.1, 20), mat('#f4f4f0'));
+      clock.position.set(x, h * 0.82, front + 0.12);
+      scene.add(clock);
+      box(0.14, 0.7, 0.06, '#22262c', x + 0.2, h * 0.82 + 0.3, front + 0.18, { noShadow: true });
+      box(0.5, 0.12, 0.06, '#22262c', x + 0.4, h * 0.82 + 0.05, front + 0.18, { noShadow: true });
+    } else {
+      for (const sx2 of [-1, 1]) {
+        const fin = box(0.4, h * 0.8, d * 0.55, accent || '#31465c', x + sx2 * (w / 2 - 0.2), h * 0.42, z, { noShadow: true });
+        fin.castShadow = true;
+      }
+    }
+  } else if (style === 'shop') {
+    if (variant === 0) {
+      for (const dx2 of [-w * 0.3, w * 0.3]) {
+        box(1.2, 0.9, 1.2, '#8a6a44', x + dx2, 0.45, front + 1.6);
+        box(1.6, 0.15, 1.6, '#a8845a', x + dx2, 0.98, front + 1.6, { noShadow: true });
+      }
+    } else if (variant === 1) {
+      box(3, 1.8, 2.4, '#a8a49a', x + w * 0.2, h + 0.9, z - d * 0.1);
+      for (const acx of [-1.5, 1.5]) box(1, 0.7, 0.8, '#c8ccd2', x + w * 0.2 + acx, h + 2.2, z - d * 0.1, { noShadow: true });
+    } else if (variant === 2) {
+      for (const dx3 of [-w * 0.35, w * 0.35]) {
+        box(1.4, 0.8, 0.9, '#c8963e', x + dx3, 0.4, front + 1.8);
+        box(0.5, 0.4, 0.5, '#e05a5a', x + dx3 - 0.3, 1, front + 1.8, { noShadow: true });
+        box(0.5, 0.4, 0.5, '#4a8ad8', x + dx3 + 0.3, 1, front + 1.8, { noShadow: true });
+      }
+    } else {
+      for (const bpx of [-w * 0.42, w * 0.42]) {
+        addBoxSolid(0.12, 3.4, 0.12, '#8a8f96', x + bpx, 1.7, front + 1.4);
+        box(0.9, 0.6, 0.06, accent || '#e0645a', x + bpx, 3, front + 1.42, { noShadow: true });
+      }
+      box(w * 0.8, 0.5, 0.1, '#f2efe6', x, 3.4, front + 0.12, { noShadow: true });
+    }
+  }
   if (name && style !== 'house') textPanel(name, Math.min(w * 0.5, 8), 1.3, accent || '#223047', '#ffe9a8', x, 4.7, front + 0.14);
   return m;
 }
@@ -54248,6 +54373,76 @@ gem.position.set(44.5, 1.7, -121.5);
 gem.castShadow = true;
 scene.add(gem);
 
+const MALL = { x: -370, z: 20, w: 80, d: 60 };
+hollowBuilding(MALL.x, MALL.z, MALL.w, MALL.d, 18, '#ece7dc', 'e', 10, { roof: '#b8b2a4', floor: '#d8d2c6' });
+textPanel('GRAND CENTRE COMMERCIAL', 20, 2.6, '#1d2a3f', '#ffd34d', MALL.x + MALL.w / 2 + 0.2, 15, MALL.z, Math.PI / 2);
+box(26, 0.5, 0.5, '#2a3f5f', MALL.x + MALL.w / 2 + 0.2, 13.2, MALL.z, { noShadow: true });
+for (let pi = 0; pi < 6; pi++) box(0.3, 0.06, 5, '#f2f2ec', -318 - (pi % 2) * 6, 0.05, 0 + Math.floor(pi / 2) * 18, { noShadow: true });
+const mallLight = new THREE.PointLight(0xfff2d8, 110, 150);
+mallLight.position.set(MALL.x, 12, MALL.z);
+scene.add(mallLight);
+box(34, 0.25, 46, mat('#fff8e0', { emissive: 0x777055 }), MALL.x - 4, 16.4, MALL.z, { noShadow: true });
+PLATFORMS.push({ x1: MALL.x, z1: MALL.z - 29, x2: MALL.x + 44, z2: MALL.z + 29, h: 9.05 });
+box(44, 0.5, 58, '#cfc8ba', MALL.x + 22, 8.8, MALL.z);
+RAMPS.push({ x1: MALL.x - 38, z1: MALL.z - 3, x2: MALL.x, z2: MALL.z + 3, hA: 0, hB: 9.05, axis: 'x' });
+const esc = box(38.5, 0.4, 6.4, '#b8b2a4', MALL.x - 19, 4.3, MALL.z);
+esc.rotation.z = -Math.atan2(9.05, 38);
+for (const ez of [-3.2, 3.2]) {
+  const rail = box(38.5, 0.9, 0.15, glassMat, MALL.x - 19, 4.75, MALL.z + ez);
+  rail.rotation.z = -Math.atan2(9.05, 38);
+}
+box(0.25, 1, 12, glassMat, MALL.x + 0.1, 9.5, MALL.z - 9.5, { noShadow: true });
+box(0.25, 1, 12, glassMat, MALL.x + 0.1, 9.5, MALL.z + 9.5, { noShadow: true });
+box(0.25, 1, 6, glassMat, MALL.x + 0.1, 9.5, MALL.z + 25.5, { noShadow: true });
+textPanel('FOOD COURT', 8, 1.2, '#2c5a2c', '#ffe9a8', MALL.x + 30, 6.4, MALL.z + 26);
+box(10, 1.1, 2.4, '#8a6a44', MALL.x + 32, 9.6, MALL.z + 27);
+for (let fi2 = 0; fi2 < 4; fi2++) {
+  const ftx = MALL.x + 12 + (fi2 % 2) * 20, ftz = MALL.z - 16 + Math.floor(fi2 / 2) * 30;
+  box(3, 0.2, 3, '#f2efe6', ftx, 9.6, ftz);
+  addBoxSolid(0.3, 0.9, 0.3, '#5a4a3a', ftx, 9.25, ftz);
+  for (const [chx2, chz2] of [[-2.2, 0], [2.2, 0]]) addBoxSolid(0.9, 0.85, 0.9, '#c23b3b', ftx + chx2, 9.45, ftz + chz2);
+}
+for (let si2 = 0; si2 < 4; si2++) {
+  const sx3 = MALL.x - 38 + (si2 % 2) * 12, sz3 = MALL.z - 26 + Math.floor(si2 / 2) * 12;
+  textPanel(['VÊTEMENTS', 'SPORT', 'JEUX VIDÉO', 'PARFUMS'][si2], 6, 1.1, ['#8a3a5a', '#2f6fc2', '#4a4a8a', '#a85a9a'][si2], '#ffe9a8', sx3, 4.4, sz3 - 3.4);
+  box(7, 1.1, 2, '#7a5230', sx3, 0.55, sz3 - 2.4);
+  solid(sx3 - 3.5, sz3 - 3.4, sx3 + 3.5, sz3 - 1.4);
+  for (let mi = 0; mi < 3; mi++) {
+    const man = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.1, 4, 8), mat(['#c23b3b', '#2f6fc2', '#e0a030'][mi]));
+    man.position.set(sx3 - 2 + mi * 2, 1.25, sz3 - 0.8);
+    man.castShadow = true;
+    scene.add(man);
+  }
+  const rack = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4, 8), mat('#8a8f96', { metalness: 0.6 }));
+  rack.rotation.z = Math.PI / 2;
+  rack.position.set(sx3, 1.8, sz3 + 1.6);
+  scene.add(rack);
+  for (let ci3 = 0; ci3 < 5; ci3++) box(0.1, 0.9, 0.5, ['#c23b3b', '#2f6fc2', '#e0a030', '#3aa05a', '#d8d8d8'][ci3], sx3 - 1.6 + ci3 * 0.8, 1.25, sz3 + 1.6, { noShadow: true });
+}
+textPanel('SUPERMARCHÉ', 7, 1.1, '#2c7a3a', '#ffe9a8', MALL.x - 12, 4.4, MALL.z + 26.6);
+box(12, 2.6, 3, '#4a8a5a', MALL.x - 12, 1.3, MALL.z + 28);
+solid(MALL.x - 18, MALL.z + 26.5, MALL.x - 6, MALL.z + 29.5);
+const fountain = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, 1.2, 20), mat('#cfc8ba'));
+fountain.position.set(MALL.x - 16, 0.6, MALL.z - 14);
+fountain.castShadow = true;
+scene.add(fountain);
+solidCyl(MALL.x - 16, MALL.z - 14, 4.8);
+const fwater = new THREE.Mesh(new THREE.CircleGeometry(3.8, 20), new THREE.MeshStandardMaterial({ color: 0x3fa8d8, roughness: 0.15, metalness: 0.4, transparent: true, opacity: 0.85 }));
+fwater.rotation.x = -Math.PI / 2;
+fwater.position.set(MALL.x - 16, 1.15, MALL.z - 14);
+scene.add(fwater);
+const jet = new THREE.Mesh(new THREE.ConeGeometry(0.5, 3.4, 10), new THREE.MeshStandardMaterial({ color: 0xa8dcf0, transparent: true, opacity: 0.6 }));
+jet.position.set(MALL.x - 16, 2.8, MALL.z - 14);
+scene.add(jet);
+for (const [plx2, plz2] of [[MALL.x - 30, MALL.z - 8], [MALL.x - 30, MALL.z + 8], [MALL.x + 8, MALL.z + 14], [MALL.x + 20, MALL.z + 14]]) {
+  box(2, 0.9, 2, '#8a7a5e', plx2, 0.45, plz2);
+  const pt = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 6), mat('#3e8a38', { flatShading: true }));
+  pt.position.set(plx2, 1.9, plz2);
+  pt.castShadow = true;
+  scene.add(pt);
+  solidCyl(plx2, plz2, 1.2);
+}
+
 hollowBuilding(0, 110, 30, 20, 9, '#e8dcc8', 'n', 6, { roof: '#c23b3b', material: new THREE.MeshStandardMaterial({ map: windowTexture('#e8dcc8', '#ffe9a8'), roughness: 0.7 }) });
 box(8, 0.4, 3, '#8c8c94', 0, 4.7, 98);
 box(30, 1, 2.4, '#e0645a', 0, 3.8, 99.4);
@@ -54268,15 +54463,26 @@ for (let i = 0; i < 12; i++) {
 
 const MT = { x: -650, z: -480 };
 const peaks = [{ x: -735, z: -480, r: 62, h: 118 }, { x: -565, z: -480, r: 58, h: 105 }];
+const rockTones = ['#847f72', '#8d897c', '#97917f', '#a29a86'];
 for (const p of peaks) {
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(p.r, p.h, 9), mat('#8d897c', { flatShading: true }));
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(p.r, p.h, 12), mat(rockTones[0], { flatShading: true }));
   cone.position.set(p.x, p.h / 2, p.z);
   cone.castShadow = true; cone.receiveShadow = true;
   scene.add(cone);
-  const band = new THREE.Mesh(new THREE.ConeGeometry(p.r * 0.68, p.h * 0.3, 9), mat('#9c978a', { flatShading: true }));
-  band.position.set(p.x, p.h * 0.42, p.z);
-  scene.add(band);
-  const snow = new THREE.Mesh(new THREE.ConeGeometry(p.r * 0.46, p.h * 0.3, 9), mat('#f8fafc', { flatShading: true }));
+  for (let s2 = 0; s2 < 3; s2++) {
+    const band = new THREE.Mesh(new THREE.ConeGeometry(p.r * (0.88 - s2 * 0.2), p.h * 0.17, 12), mat(rockTones[s2 + 1], { flatShading: true }));
+    band.position.set(p.x, p.h * (0.22 + s2 * 0.2), p.z);
+    scene.add(band);
+  }
+  for (let ri = 0; ri < 4; ri++) {
+    const ra = ri / 4 * Math.PI * 2 + wRand() * 0.5;
+    const rr2 = p.r * 0.52;
+    const ridge = new THREE.Mesh(new THREE.ConeGeometry(p.r * (0.26 + wRand() * 0.08), p.h * (0.34 + wRand() * 0.1), 7), mat('#7d786b', { flatShading: true }));
+    ridge.position.set(p.x + Math.cos(ra) * rr2, p.h * 0.17, p.z + Math.sin(ra) * rr2);
+    ridge.castShadow = true;
+    scene.add(ridge);
+  }
+  const snow = new THREE.Mesh(new THREE.ConeGeometry(p.r * 0.44, p.h * 0.3, 10), mat('#f8fafc', { flatShading: true }));
   snow.position.set(p.x, p.h * 0.85, p.z);
   snow.castShadow = true;
   scene.add(snow);
@@ -54287,7 +54493,23 @@ for (const p of peaks) {
     patch.position.set(p.x + Math.cos(sa) * sr, p.h * (0.5 + wRand() * 0.2), p.z + Math.sin(sa) * sr);
     scene.add(patch);
   }
+  for (let ci4 = 0; ci4 < 6; ci4++) {
+    const ca = wRand() * Math.PI * 2, cr = p.r * (0.08 + wRand() * 0.22);
+    const spike = new THREE.Mesh(new THREE.ConeGeometry(1.2 + wRand() * 1.6, 4 + wRand() * 5, 6), mat('#eef3f7', { flatShading: true }));
+    spike.position.set(p.x + Math.cos(ca) * cr, p.h * (0.9 + wRand() * 0.06), p.z + Math.sin(ca) * cr);
+    scene.add(spike);
+  }
   solidCyl(p.x, p.z, p.r * 0.85);
+}
+const summitCrossV = box(0.5, 7, 0.5, mat('#d4af37', { metalness: 0.85, roughness: 0.25 }), peaks[0].x, peaks[0].h + 3.2, peaks[0].z);
+summitCrossV.castShadow = true;
+const summitCrossH = box(3.6, 0.5, 0.5, mat('#d4af37', { metalness: 0.85, roughness: 0.25 }), peaks[0].x, peaks[0].h + 5, peaks[0].z);
+summitCrossH.castShadow = true;
+for (let mi2 = 0; mi2 < 2; mi2++) {
+  const foot = new THREE.Mesh(new THREE.ConeGeometry(34 + mi2 * 8, 26 + mi2 * 8, 9), mat('#8a8578', { flatShading: true }));
+  foot.position.set(-800 + mi2 * 40, (26 + mi2 * 8) / 2, -610 + mi2 * 280);
+  foot.castShadow = true;
+  scene.add(foot);
 }
 for (let i = 0; i < 22; i++) {
   const a = i / 22 * Math.PI * 2 + wRand() * 0.2;
@@ -54529,12 +54751,15 @@ function buildAirliner(bodyC, accentC, labelText) {
 const plane = buildAirliner('#f4f6f8', '#2a5ca8', '737');
 plane.position.set(410, 3.4, -500);
 scene.add(plane);
+const parkedPlanes = [];
 function addParkedAirliner(x, z, ry, bodyC, accentC, label) {
   const g = buildAirliner(bodyC, accentC, label);
   g.position.set(x, 2.55, z);
   g.rotation.y = ry;
+  g.userData.home = { x, y: 2.55, z, ry };
   scene.add(g);
   solidCyl(x, z, 8);
+  parkedPlanes.push(g);
   return g;
 }
 addParkedAirliner(700, -432, -Math.PI / 2, '#f7f2ea', '#c23b3b', 'A320');
@@ -54955,6 +55180,7 @@ function makeCar(color, x, z, heading, drivable, kind) {
   return { g, x, z, heading, speed: 0, drivable, path: null, pathIdx: 0, wheels, color, hp: 100, wrecked: false, home: { x, z, heading }, respawnT: 0, fire: null, kind };
 }
 const effects = [];
+const tracers = [];
 function createExplosion(x, y, z) {
   const group = new THREE.Group();
   const flash = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffcc66, transparent: true, opacity: 0.9 }));
@@ -55002,6 +55228,8 @@ const carColors = ['#c23b3b', '#2f6fc2', '#e0a030', '#3aa05a', '#d8d8d8', '#3034
 const cars = [];
 const parkedSpots = [[30, 60, 0, 'taxi'], [-30, -60, Math.PI, 'normal'], [150, 30, Math.PI / 2, 'normal'], [-150, -30, -Math.PI / 2, 'normal'], [420, -200, 0, 'normal'], [600, -430, 0, 'police'], [-320, 380, Math.PI / 2, 'normal'], [380, 120, Math.PI / 2, 'normal']];
 parkedSpots.forEach(([x, z, h, k], i) => cars.push(makeCar(k === 'taxi' ? '#f2b80e' : (k === 'police' ? '#2a3f8f' : carColors[i % carColors.length]), x, z, h, true, k)));
+cars.push(makeCar('#e0a030', -322, 8, Math.PI / 2, true, 'normal'));
+cars.push(makeCar('#3aa05a', -322, 40, Math.PI / 2, true, 'normal'));
 const npcCarPaths = [
   [[-300, 0], [300, 0]], [[0, -300], [0, 300]],
   [[-560, 0], [560, 0]], [[430, -180], [430, -336], [660, -336]],
@@ -55015,6 +55243,86 @@ npcCarPaths.forEach((path, i) => {
   npcCars.push(c);
 });
 
+const PLAINS = { x: 820, z: 240, w: 300, d: 340 };
+const plainsGround = new THREE.Mesh(new THREE.PlaneGeometry(PLAINS.w, PLAINS.d), new THREE.MeshStandardMaterial({ map: noiseTexture('#a4b05a', 'g', ['#96a44e', '#b2bc66', '#8ca04e', '#9cb058']), roughness: 1 }));
+plainsGround.rotation.x = -Math.PI / 2;
+plainsGround.position.set(PLAINS.x, 0.07, PLAINS.z);
+plainsGround.receiveShadow = true;
+scene.add(plainsGround);
+box(PLAINS.w - 40, 0.06, 7, '#b89a6a', PLAINS.x, 0.1, PLAINS.z, { noShadow: true });
+const turbines = [];
+for (let ti = 0; ti < 5; ti++) {
+  const tx = PLAINS.x - 110 + ti * 58, tz = PLAINS.z - 130 + (ti % 2) * 90;
+  const pole = addBoxSolid(1.6, 30, 1.6, '#e8eaec', tx, 15, tz);
+  pole.castShadow = true;
+  solidCyl(tx, tz, 1.3);
+  box(4, 1.8, 2, '#d8dce0', tx, 30.6, tz);
+  const hub = new THREE.Group();
+  hub.position.set(tx, 30.6, tz + 1.4);
+  scene.add(hub);
+  for (let bi = 0; bi < 3; bi++) {
+    const holder = new THREE.Group();
+    holder.rotation.z = bi / 3 * Math.PI * 2;
+    const blade = box(1.1, 13, 0.3, '#f2f4f6', 0, 6.5, 0, { noShadow: true });
+    holder.add(blade);
+    hub.add(holder);
+  }
+  turbines.push(hub);
+}
+for (let hi = 0; hi < 12; hi++) {
+  const hx = PLAINS.x - 120 + wRand() * 220, hz = PLAINS.z - 60 + wRand() * 200;
+  const hay = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2.4, 12), mat('#d8c070', { roughness: 1 }));
+  hay.rotation.z = Math.PI / 2;
+  hay.rotation.y = wRand() * Math.PI;
+  hay.position.set(hx, 1.5, hz);
+  hay.castShadow = true;
+  scene.add(hay);
+  solidCyl(hx, hz, 1.9);
+}
+for (let pti = 0; pti < 14; pti++) {
+  const ptx = PLAINS.x + (wRand() - 0.5) * (PLAINS.w - 50), ptz = PLAINS.z + (wRand() - 0.5) * (PLAINS.d - 50);
+  if (Math.abs(ptx - PLAINS.x) < 12 && Math.abs(ptz - PLAINS.z) < 12) continue;
+  addBoxSolid(0.8, 5, 0.8, '#7a5c3a', ptx, 2.5, ptz);
+  const leaf1 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5.5, 8), mat('#4a9a42', { flatShading: true }));
+  leaf1.position.set(ptx, 7, ptz);
+  leaf1.castShadow = true;
+  scene.add(leaf1);
+}
+for (let fci = 0; fci < 26; fci++) {
+  const fcx = PLAINS.x + (wRand() - 0.5) * (PLAINS.w - 30), fcz = PLAINS.z + (wRand() - 0.5) * (PLAINS.d - 30);
+  box(0.3, 0.5, 0.3, ['#e05a5a', '#f0d060', '#d8d8f0', '#e0a030'][fci % 4], fcx, 0.3, fcz, { noShadow: true });
+}
+for (let cwi = 0; cwi < 6; cwi++) {
+  const cwx = PLAINS.x + 60 + (cwi % 3) * 34, cwz = PLAINS.z + 90 + Math.floor(cwi / 3) * 30;
+  const cow = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, 1.2), mat('#f2f0ea', { roughness: 0.9 }));
+  body.position.y = 1.15;
+  body.castShadow = true;
+  cow.add(body);
+  for (let pgi = 0; pgi < 3; pgi++) {
+    const patch = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 1.26), mat('#2a2a2e'));
+    patch.position.set(-0.7 + pgi * 0.7, 1.25, 0);
+    cow.add(patch);
+  }
+  const chead = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.8), mat('#f2f0ea'));
+  chead.position.set(1.3, 1.5, 0);
+  cow.add(chead);
+  for (const clx of [-0.8, 0.8]) for (const clz of [-0.4, 0.4]) {
+    const cleg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1, 0.25), mat('#e8e4dc'));
+    cleg.position.set(clx, 0.5, clz);
+    cow.add(cleg);
+  }
+  cow.position.set(cwx, groundHeight(cwx, cwz), cwz);
+  cow.rotation.y = wRand() * Math.PI * 2;
+  scene.add(cow);
+  solidCyl(cwx, cwz, 1.4);
+}
+for (let fzi = 0; fzi < 8; fzi++) {
+  const fzx = PLAINS.x - 140 + fzi * 20, fzz = PLAINS.z - 168;
+  addBoxSolid(0.2, 1.4, 0.2, '#8a6a44', fzx, 0.7, fzz);
+  if (fzi < 7) box(20, 0.14, 0.1, '#a8845a', fzx + 10, 1, fzz, { noShadow: true });
+}
+
 const stars = [];
 const starGeo = new THREE.OctahedronGeometry(0.9, 0);
 const starMat = new THREE.MeshStandardMaterial({ color: 0xffd34d, emissive: 0xa87f10, metalness: 0.6, roughness: 0.25 });
@@ -55026,6 +55334,7 @@ const starSpots = [
   [480, -430], [650, -500], [700, -460], [560, -395],
   [540, 210], [540, 310], [590, 260],
   [-380, 420], [-385, 460],
+  [820, 240], [-340, 20],
 ];
 starSpots.forEach(([x, z], i) => {
   const s = new THREE.Mesh(starGeo, starMat);
@@ -55035,6 +55344,44 @@ starSpots.forEach(([x, z], i) => {
   stars.push({ mesh: s, x, z, taken: false, phase: i });
 });
 const TOTAL_STARS = stars.length;
+
+const riflePickups = [];
+const rifleBodyGeo = new THREE.BoxGeometry(0.09, 0.12, 1.7);
+const rifleMagGeo = new THREE.BoxGeometry(0.07, 0.24, 0.16);
+const rifleStockGeo = new THREE.BoxGeometry(0.1, 0.16, 0.55);
+const riflePickupMat = mat('#23262b', { roughness: 0.45, metalness: 0.5 });
+const rifleWoodMat2 = mat('#6a4a2e', { roughness: 0.75 });
+const rifleAnchors = [[0, 60], [60, 0], [-60, 0], [0, -60], [150, 60], [-150, -60], [150, -150], [-150, 150], [220, 60], [-220, -60], [60, 150], [-60, -150], [190, 120], [-190, -120], [220, 180], [-220, -180], [420, -430], [560, -420], [700, -460], [480, -400], [-650, -300], [-650, -500], [-650, -680], [-445, -420], [-380, 420], [540, 260], [820, 240], [860, 120], [760, 360], [-370, 20], [-330, -30], [-390, 60], [0, 690], [160, 686], [-160, 686], [-70, 760], [70, 760], [0, 950], [-40, 910], [40, 990], [300, 300], [-300, 300], [100, -250], [-100, -250], [420, 60], [-420, -60]];
+{
+  let placed = 0, guard = 0;
+  while (placed < 100 && guard < 1200) {
+    guard++;
+    const a = rifleAnchors[guard % rifleAnchors.length];
+    const rx = a[0] + (wRand() - 0.5) * 44;
+    const rz = a[1] + (wRand() - 0.5) * 44;
+    if (rz > 715 && Math.hypot(rx - ISLAND.x, rz - ISLAND.z) > ISLAND.r + 5) continue;
+    if (Math.abs(rx - MT.x) < 60 && Math.abs(rz - MT.z) < 60) continue;
+    const rg = new THREE.Group();
+    const rb = new THREE.Mesh(rifleBodyGeo, riflePickupMat);
+    rg.add(rb);
+    const rm = new THREE.Mesh(rifleMagGeo, riflePickupMat);
+    rm.position.set(0, -0.16, 0.15);
+    rg.add(rm);
+    const rs = new THREE.Mesh(rifleStockGeo, rifleWoodMat2);
+    rs.position.set(0, -0.02, 1.05);
+    rg.add(rs);
+    const rsc = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.35), riflePickupMat);
+    rsc.position.set(0, 0.11, -0.3);
+    rg.add(rsc);
+    rg.position.set(rx, groundHeight(rx, rz) + 0.25, rz);
+    rg.rotation.y = wRand() * Math.PI * 2;
+    rg.rotation.z = 0.1;
+    rb.castShadow = true;
+    scene.add(rg);
+    riflePickups.push({ g: rg, taken: false });
+    placed++;
+  }
+}
 
 function groundHeight(x, z) {
   let h = 0;
@@ -55397,21 +55744,45 @@ function updatePlayer(p, dt) {
       trainThrottle = 0;
       beep(220, 0.1);
     } else if (p.plane) {
-      if (plane.position.y > 4.2) {
+      const ap = p.plane;
+      if (ap.position.y > 4.2) {
         hintText = 'Atterris d\'abord pour sortir de l\'avion !';
       } else {
         p.plane = false;
         p.g.visible = true;
-        p.x = plane.position.x + 5;
-        p.z = plane.position.z + 5;
+        p.x = ap.position.x + 5;
+        p.z = ap.position.z + 5;
         p.y = groundHeight(p.x, p.z);
         p.vy = 0;
         planeCtl.speed = 0;
-        plane.rotation.z = 0;
+        ap.rotation.z = 0;
         planeState.phase = 0;
         beep(220, 0.1);
       }
     } else {
+      let rf = null, rd = 2.4;
+      if (!p.rifle) {
+        for (const rfp of riflePickups) {
+          if (rfp.taken) continue;
+          const drf = Math.hypot(p.x - rfp.g.position.x, p.z - rfp.g.position.z);
+          if (drf < rd) { rd = drf; rf = rfp; }
+        }
+      }
+      if (rf) {
+        p.rifle = true;
+        rf.taken = true;
+        rf.g.visible = false;
+        if (!p.rifleMesh) {
+          p.rifleMesh = new THREE.Group();
+          const hb = new THREE.Mesh(rifleBodyGeo, riflePickupMat); p.rifleMesh.add(hb);
+          const hm = new THREE.Mesh(rifleMagGeo, riflePickupMat); hm.position.set(0, -0.16, 0.15); p.rifleMesh.add(hm);
+          const hs = new THREE.Mesh(rifleStockGeo, rifleWoodMat2); hs.position.set(0, -0.02, 1.05); p.rifleMesh.add(hs);
+          p.rifleMesh.position.set(0.34, 1.5, -0.4);
+          p.g.add(p.rifleMesh);
+        }
+        p.rifleMesh.visible = true;
+        beep(660, 0.12);
+      } else {
       let best = null, bd = 5;
       for (const c of cars) {
         const d = Math.hypot(p.x - c.x, p.z - c.z);
@@ -55435,16 +55806,28 @@ function updatePlayer(p, dt) {
           trainThrottle = 0;
           trainWait = 0;
           beep(520, 0.15);
-        } else if (planeState.phase === 0 && Math.hypot(p.x - plane.position.x, p.z - plane.position.z) < 16) {
-          p.plane = true;
-          p.g.visible = false;
-          planeCtl.heading = plane.rotation.y;
-          planeCtl.speed = 0;
-          planeState.phase = 0;
-          beep(330, 0.2, 'sine');
+        } else {
+          let bp = null, bd2 = 16;
+          if (planeState.phase === 0) {
+            const d7 = Math.hypot(p.x - plane.position.x, p.z - plane.position.z);
+            if (d7 < bd2) { bd2 = d7; bp = plane; }
+          }
+          for (const pk of parkedPlanes) {
+            const dpk = Math.hypot(p.x - pk.position.x, p.z - pk.position.z);
+            if (dpk < bd2) { bd2 = dpk; bp = pk; }
+          }
+          if (bp) {
+            p.plane = bp;
+            p.g.visible = false;
+            planeCtl.heading = bp.rotation.y;
+            planeCtl.speed = 0;
+            planeState.phase = 0;
+            beep(330, 0.2, 'sine');
+          }
         }
       }
     }
+  }
   }
   if (!keys[k.act]) p._actLatch = false;
   if (shopOpen && shopPlayer === p) return;
@@ -55520,6 +55903,7 @@ function updatePlayer(p, dt) {
     return;
   }
   if (p.plane) {
+    const ap = p.plane;
     if (keys[k.up]) planeCtl.speed = Math.min(95, planeCtl.speed + 16 * dt);
     else if (keys[k.down]) planeCtl.speed = Math.max(0, planeCtl.speed - 26 * dt);
     else planeCtl.speed = Math.max(0, planeCtl.speed * (1 - 0.3 * dt));
@@ -55528,35 +55912,36 @@ function updatePlayer(p, dt) {
     if (keys[k.right]) turn = -1;
     planeCtl.heading += turn * 0.85 * dt;
     const mv = planeCtl.speed * dt;
-    plane.position.x += Math.cos(planeCtl.heading) * mv;
-    plane.position.z -= Math.sin(planeCtl.heading) * mv;
-    plane.position.x = Math.max(-1200, Math.min(1200, plane.position.x));
-    plane.position.z = Math.max(-1200, Math.min(1200, plane.position.z));
-    plane.rotation.y = planeCtl.heading;
+    ap.position.x += Math.cos(planeCtl.heading) * mv;
+    ap.position.z -= Math.sin(planeCtl.heading) * mv;
+    ap.position.x = Math.max(-1200, Math.min(1200, ap.position.x));
+    ap.position.z = Math.max(-1200, Math.min(1200, ap.position.z));
+    ap.rotation.y = planeCtl.heading;
     let vy = 0;
     if (planeCtl.speed > 42) {
       vy = (planeCtl.speed - 42) * 0.25;
-      plane.position.y = Math.min(220, plane.position.y + vy * dt);
-    } else if (plane.position.y > 3.4) {
+      ap.position.y = Math.min(220, ap.position.y + vy * dt);
+    } else if (ap.position.y > 3.4) {
       vy = -14;
-      plane.position.y = Math.max(3.4, plane.position.y - 14 * dt);
+      ap.position.y = Math.max(3.4, ap.position.y - 14 * dt);
     }
-    plane.rotation.z += ((turn ? -turn * 0.3 : 0) - plane.rotation.z) * Math.min(1, 3 * dt);
-    plane.rotation.x += ((vy > 0 ? 0.14 : vy < 0 ? -0.1 : 0) - plane.rotation.x) * Math.min(1, 3 * dt);
-    p.x = plane.position.x;
-    p.z = plane.position.z;
-    p.y = plane.position.y - 3.4;
+    ap.rotation.z += ((turn ? -turn * 0.3 : 0) - ap.rotation.z) * Math.min(1, 3 * dt);
+    ap.rotation.x += ((vy > 0 ? 0.14 : vy < 0 ? -0.1 : 0) - ap.rotation.x) * Math.min(1, 3 * dt);
+    p.x = ap.position.x;
+    p.z = ap.position.z;
+    p.y = ap.position.y - 3.4;
     p.yaw = planeCtl.heading;
-    const overWater = plane.position.y < 6 && plane.position.z > 700 && Math.hypot(plane.position.x - ISLAND.x, plane.position.z - ISLAND.z) > 170;
-    const hitMountain = plane.position.y < 140 && Math.hypot(plane.position.x - MT.x, plane.position.z - MT.z) < 190;
+    const overWater = ap.position.y < 6 && ap.position.z > 700 && Math.hypot(ap.position.x - ISLAND.x, ap.position.z - ISLAND.z) > 170;
+    const hitMountain = ap.position.y < 140 && Math.hypot(ap.position.x - MT.x, ap.position.z - MT.z) < 190;
     if (overWater || hitMountain) {
-      createExplosion(plane.position.x, plane.position.y, plane.position.z);
+      createExplosion(ap.position.x, ap.position.y, ap.position.z);
       damage(p, 60);
       p.plane = false;
       p.g.visible = true;
       p.x = 480; p.z = -430; p.y = 0; p.vy = 0;
-      plane.position.set(410, 3.4, -500);
-      plane.rotation.set(0, 0, 0);
+      const home = ap.userData.home || { x: 410, y: 3.4, z: -500, ry: 0 };
+      ap.position.set(home.x, home.y, home.z);
+      ap.rotation.set(0, home.ry, 0);
       planeCtl.speed = 0;
       planeCtl.heading = 0;
       planeState.phase = 0;
@@ -55565,14 +55950,36 @@ function updatePlayer(p, dt) {
   }
   if (keys[k.punch] && !p._punchLatch) {
     p._punchLatch = true;
-    let hit = null, hd = 2.8;
-    for (const n of npcs) {
-      if (n.down) continue;
-      const d = Math.hypot(n.g.position.x - p.x, n.g.position.z - p.z);
-      if (d < hd) { hd = d; hit = n; }
+    if (p.rifle) {
+      const dirX = Math.sin(p.yaw), dirZ = Math.cos(p.yaw);
+      let hit = null, hd = 40;
+      for (const n of npcs) {
+        if (n.down) continue;
+        const dx = n.g.position.x - p.x, dz = n.g.position.z - p.z;
+        const proj = dx * dirX + dz * dirZ;
+        if (proj < 1 || proj > hd) continue;
+        const lat = Math.abs(dx * dirZ - dz * dirX);
+        if (lat < 1.6) { hd = proj; hit = n; }
+      }
+      const range = hit ? hd : 40;
+      const endX = p.x + dirX * range, endZ = p.z + dirZ * range;
+      const tracer = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, range), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.85 }));
+      tracer.position.set((p.x + endX) / 2, p.y + 1.5, (p.z + endZ) / 2);
+      tracer.rotation.y = Math.atan2(dirX, dirZ);
+      scene.add(tracer);
+      tracers.push({ m: tracer, life: 0.09 });
+      beep(880, 0.08, 'square', 0.06);
+      if (hit) offense(hit);
+    } else {
+      let hit = null, hd = 2.8;
+      for (const n of npcs) {
+        if (n.down) continue;
+        const d = Math.hypot(n.g.position.x - p.x, n.g.position.z - p.z);
+        if (d < hd) { hd = d; hit = n; }
+      }
+      if (hit) offense(hit);
+      else beep(180, 0.06, 'square', 0.02);
     }
-    if (hit) offense(hit);
-    else beep(180, 0.06, 'square', 0.02);
   }
   if (!keys[k.punch]) p._punchLatch = false;
   if (len > 0) {
@@ -55674,12 +56081,23 @@ function updatePlayer(p, dt) {
       if (Math.hypot(p.x - tc.g.position.x, p.z - tc.g.position.z) < 10) { nearTrain = true; break; }
     }
   }
-  const nearPlane = planeState.phase === 0 && Math.hypot(p.x - plane.position.x, p.z - plane.position.z) < 16;
+  let nearPlane = false;
+  if (planeState.phase === 0 && Math.hypot(p.x - plane.position.x, p.z - plane.position.z) < 16) nearPlane = true;
+  for (const pk of parkedPlanes) {
+    if (Math.hypot(p.x - pk.position.x, p.z - pk.position.z) < 16) nearPlane = true;
+  }
   const dShop = Math.hypot(p.x, p.z - 116);
+  let nearRifleHint = false;
+  if (!p.rifle) {
+    for (const rfp of riflePickups) {
+      if (!rfp.taken && Math.hypot(p.x - rfp.g.position.x, p.z - rfp.g.position.z) < 3) { nearRifleHint = true; break; }
+    }
+  }
   if (!shopOpen) {
     if (dShop < 9) { hintText = 'Joueur ' + p.id + ' : [B] ouvrir le casier-boutique'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
+    else if (nearRifleHint) { hintText = 'Joueur ' + p.id + ' : [E] ramasser le fusil (F ou / pour tirer)'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
     else if (nearTrain) { hintText = 'Joueur ' + p.id + ' : [E] conduire le train (haut/bas = vitesse)'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
-    else if (nearPlane) { hintText = 'Joueur ' + p.id + ' : [E] piloter le Boeing 737'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
+    else if (nearPlane) { hintText = 'Joueur ' + p.id + ' : [E] piloter l\'avion'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
     else if (nearCar) { hintText = 'Joueur ' + p.id + ' : [E] conduire la voiture'; hintEl.textContent = hintText; hintEl.style.visibility = 'visible'; }
   }
   p.g.position.set(p.x, p.y, p.z);
@@ -55945,6 +56363,12 @@ function animate() {
     sm.s.material.opacity = 0.45 * (1 - sm.t);
     const sc = 6 + sm.t * 12;
     sm.s.scale.set(sc, sc, 1);
+  }
+  for (const tb of turbines) tb.rotation.z += dt * 1.4;
+  for (let i = tracers.length - 1; i >= 0; i--) {
+    tracers[i].life -= dt;
+    tracers[i].m.material.opacity = Math.max(0, tracers[i].life / 0.09) * 0.85;
+    if (tracers[i].life <= 0) { scene.remove(tracers[i].m); tracers.splice(i, 1); }
   }
   for (const s of stars) {
     if (s.taken) continue;
