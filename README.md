@@ -60,8 +60,11 @@ Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **néce
 - **Snipers** postés près du tunnel, de la tour de contrôle et de l'aéroport (décors vivants).
 - **Écran partagé** automatique dès que le joueur 2 arrive.
 - **Barre de vie** : dégâts par les voitures, le train et la noyade ; régénération après 8 s sans dégât.
+- **🏛️ Chaque bâtiment de la ville est explorable !** Les 30 bâtiments sont de vrais bâtiments creux avec porte encadrée : entrez dans des **lobbies avec réception et ascenseur**, des **bureaux équipés** (bureaux, écrans, salle de réunion, tableau blanc), des **boutiques avec rayons remplis de produits**, des **maisons meublées** (canapé, TV, cuisine, lit, escalier) — sols, tapis, lambris, plafonds lumineux et éclairage d'intérieur qui s'allume quand vous entrez. Chaque bâtiment a aussi **une couleur de façade unique** (rose, menthe, sable, lilas, turquoise, corail, lavande, olive, ciel...) et **sa propre texture de fenêtres générée**
 - **Boutique-casier** (dans le bâtiment de la ville) : Médikit, Sprint+, Saut+, **Jetpack**, Bouclier, Étoiles x2.
 - **Objectif** : collecter les 32 étoiles → victoire !
+- **🌍 Île rapprochée** : l'île, la plage et les deux ponts sont maintenant à **450 m du centre-ville** (au lieu de 700 m) — moins de route à vide, plus d'action
+- **📦 Fichier compressé** : le jeu tient dans **un seul fichier de ~780 Ko** (compressé avec Terser, 2× plus léger qu'avant) — même jeu, mêmes fonctionnalités
 
 ## 🛠️ Développement
 
