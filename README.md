@@ -8,7 +8,8 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 
 ## 🗺️ La carte
 
-- **Ville** : 16 bâtiments uniques (tours nommées avec enseignes, maisons aux toits colorés, pharmacie, agence, **boulangerie**) + rues, lampadaires, trafic — chaque bâtiment est **embelli ET unique** : soubassements en pierre, pilastres, volets, jardinières fleuries, auvents rayés, vitrines, et un **toit signature différent** pour chacun (flèche dorée, héliport, jardin sur les toits, château d'eau, panneau publicitaire, double antenne) + porches, pergolas, oriels, horloges, ailerons
+- **Ville** : **30 bâtiments uniques** (tours nommées avec enseignes, maisons aux toits colorés, pharmacie, agence, **boulangerie**, clinique, conservatoire, hôtel de ville, bibliothèque…) + rues, lampadaires, trafic — chaque bâtiment est **embelli ET unique** : soubassements en pierre, pilastres, volets, jardinières fleuries, auvents rayés, vitrines, et un **toit signature différent** pour chacun (flèche dorée, héliport, jardin sur les toits, château d'eau, panneau publicitaire, double antenne) + porches, pergolas, oriels, horloges, ailerons. **Chaque façade a sa propre texture générée** (fenêtres, balcons, teintes et lumières différentes d'un bâtiment à l'autre)
+- **Réseau routier étendu** : grille de rues + nouvelles artères est (x=392) et nord (z=392) qui desservent les nouveaux quartiers
 - **🏦 Banque Populaire** : grande banque **explorable** au centre-ville — façade classique avec **colonnade** et chapiteaux dorés, lustres, comptoirs des guichets avec vitres et billets, ligne de queue à cordes rouges, et la **Salle des Coffres** ouverte sur les lingots d'or, liasses de billets et un **diamant géant** sur son socle
 - **🛍️ Grand Centre Commercial** : immense bâtiment **explorable** à l'ouest de la ville — verrière lumineuse, **mezzanine** accessible par un grand **escalator**, 5 boutiques (Vêtements, Sport, Jeux vidéo, Parfums, **Supermarché**) avec mannequins et portants, **food court** en haut, fontaine à jet d'eau, jardinières, parking devant
 - **🌾 Grandes plaines** : à l'est, une immense prairie avec **éoliennes en rotation**, meules de foin, arbres, fleurs sauvages, vaches, clôtures en bois et une piste de terre
@@ -18,7 +19,7 @@ Jeu 3D open-world dans le navigateur (Three.js), pensé pour tourner à **60 FPS
 - **Zoo** clôturé : éléphants, girafes, lion, zèbres, singe, étang
 - **Ferme** : grange **explorable**, silo, champs cultivés
 - **Usine** **explorable** avec cheminées fumantes
-- **Montagne stylée et précise** : 2 grands sommets à strates rocheuses, crêtes découpées, **pics de neige effilés**, **croix dorée au sommet** et 2 contreforts, avec **tunnel** éclairé qui la traverse et le **Refuge du Sommet** : immense bâtiment au bout de la route avec **cafétéria** (comptoir, pâtisseries, tables, carte) et baies vitrées
+- **Montagne stylée et précise** (rapprochée du centre-ville, à ~500 m à l'ouest) : 2 grands sommets à strates rocheuses, crêtes découpées, **pics de neige effilés**, **croix dorée au sommet** et 2 contreforts, avec **tunnel** éclairé qui la traverse et le **Refuge du Sommet** : immense bâtiment au bout de la route avec **cafétéria** (comptoir, pâtisseries, tables, carte) et baies vitrées
 - **Villa de luxe** perchée sur la montagne (terrasse + piscine) accessible par une rampe
 - **Île** avec phare et palmiers, reliée au continent par **2 ponts**
 - **32 étoiles** réparties sur toute la carte (dont une au **centre commercial** et une dans les **plaines**)
