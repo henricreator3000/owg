@@ -47,7 +47,7 @@ Le mode en ligne utilise PeerJS (connexion directe entre navigateurs) et **néce
 
 ## 🚗🚆✈️ Véhicules pilotables
 
-- **Voitures** détaillées (phares, antibrouillards, plaques, pot d'échappement, antenne, rétroviseurs) dont une **taxi jaune** et une **voiture de police** gyrophares bleu/rouge : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
+- **Voitures ultra-réalistes** : vraie silhouette de berline (capot, pare-brise incliné, toit, coffre), vitres teintées avec sièges visibles, **calandre à lames chromées**, phares à cachet chromé + antibrouillards, feux arrière et 3e feu stop, **jantes alliage 5 branches**, rétroviseurs avec miroir, poignées de porte, lignes de portes, becquet requin, double pots chromés — dont une **taxi jaune** et une **voiture de police** gyrophares bleu/rouge : `E` pour monter/descendre — attention, chaque crash abîme la voiture (barre verte dans le HUD) : **trop de crashs = explosion** 💥 (elle réapparaît neuve 20 s plus tard)
 - **Train** : approche-toi d'une rame arrêtée en gare et `E` — haut/bas pour accélérer/freiner le long de la ligne
 - **Avions** : les **3 avions** de l'aéroport (737, A320, E190) sont pilotables — `E` près d'un avion — accélère sur la piste, décolle à plus de 42 nœuds de vitesse, pilote en vol libre ; atterris pour en sortir !
 
